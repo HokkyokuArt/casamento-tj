@@ -1,0 +1,51 @@
+.heading {
+  padding-block: var(--space-8) var(--space-7);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.index {
+  color: var(--accent);
+}
+
+.dash {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.titleMask {
+  overflow: hidden;
+  padding-bottom: 0.08em; /* evita cortar descendentes (g, p, y) */
+}
+
+.title {
+  margin-top: var(--space-4);
+  font-size: var(--text-3xl);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.lead {
+  max-width: var(--text-width);
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+@media (min-width: 64rem) {
+  .heading {
+    padding-block: var(--space-9) var(--space-8);
+  }
+}

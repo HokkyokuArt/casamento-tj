@@ -1,0 +1,20 @@
+# Dependências e build
+node_modules
+dist
+*.tsbuildinfo
+
+# Variáveis de ambiente locais (nunca versionar)
+.env
+.env.local
+.env.*.local
+
+# clasp (caso use a CLI do Apps Script)
+.clasprc.json
+google-apps-script/.clasp.json
+
+# Logs e sistema
+npm-debug.log*
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,15 @@
+# Não enviar para a Vercel: a Vercel instala e gera o build sozinha.
+node_modules
+dist
+*.tsbuildinfo
+
+# Variáveis locais: na Vercel elas ficam em Settings → Environment Variables.
+.env
+.env.local
+.env.*.local
+
+# Código do Apps Script: roda no Google, não faz parte do site.
+google-apps-script
+
+*.log
+.DS_Store

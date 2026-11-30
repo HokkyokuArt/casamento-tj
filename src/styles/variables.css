@@ -1,0 +1,89 @@
+/**
+ * Identidade visual — Tiemi & Jean
+ * Arquivo central de tokens: cores, tipografia, espaçamentos, movimento.
+ */
+:root {
+  /* ── Paleta base ─────────────────────────────────────────── */
+  --color-ivory: #fbf8f3;        /* off-white / marfim */
+  --color-linen: #f4ede3;        /* bege claro */
+  --color-champagne: #e8d9c1;    /* champagne */
+  --color-sand: #d5c1a1;
+  --color-taupe: #a08870;
+  --color-brown: #6f5545;        /* marrom suave */
+  --color-espresso: #3a2b22;     /* texto principal */
+  --color-ember: #b4532a;        /* laranja queimado — nomes e detalhes */
+  --color-ember-deep: #93421f;
+  --color-ember-tint: rgba(180, 83, 42, 0.1);
+  --color-sage: #66775a;         /* sucesso, discreto */
+  --color-rust-error: #a23b2c;   /* erro, dentro da paleta */
+
+  /* ── Papéis semânticos ───────────────────────────────────── */
+  --bg: var(--color-ivory);
+  --bg-soft: var(--color-linen);
+  --surface: #fffdf9;
+  --text: var(--color-espresso);
+  --text-muted: var(--color-brown);
+  --text-subtle: var(--color-taupe);
+  --line: rgba(58, 43, 34, 0.14);
+  --line-strong: rgba(58, 43, 34, 0.32);
+  --accent: var(--color-ember);
+  --accent-hover: var(--color-ember-deep);
+  --overlay: rgba(28, 21, 16, 0.985);
+
+  /* ── Tipografia ──────────────────────────────────────────── */
+  --font-display: 'Cormorant Garamond', 'Cormorant', 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala fluida: celular → desktop */
+  --text-xs: 0.72rem;
+  --text-sm: 0.84rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.2vw, 3.2rem);
+  --text-3xl: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+  --text-display: clamp(4.4rem, 2.4rem + 11vw, 11.5rem);
+
+  --leading-tight: 0.92;
+  --leading-snug: 1.2;
+  --leading-body: 1.65;
+  --tracking-caps: 0.22em;
+  --tracking-wide: 0.08em;
+
+  /* ── Espaçamentos (base 4px) ─────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-gap: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  --gutter: clamp(1.25rem, 0.8rem + 3vw, 3rem);
+  --content-width: 74rem;
+  --text-width: 36rem;
+  --header-height: 4.25rem;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+
+  /* ── Movimento ───────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+
+  /* ── Elevação ────────────────────────────────────────────── */
+  --shadow-soft: 0 1px 2px rgba(58, 43, 34, 0.04), 0 12px 32px -18px rgba(58, 43, 34, 0.28);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--color-ember);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-height: 5rem;
+  }
+}

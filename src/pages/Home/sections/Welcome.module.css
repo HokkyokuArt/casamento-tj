@@ -1,0 +1,88 @@
+.section {
+  padding-top: var(--section-gap);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.title {
+  font-size: var(--text-3xl);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+/* Capitular editorial */
+.body p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+.signature {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+}
+
+.countdown {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  aspect-ratio: 4 / 5;
+  max-width: 22rem;
+  width: 100%;
+  justify-self: center;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm); /* arco */
+  background: linear-gradient(180deg, var(--color-linen), var(--surface));
+  text-align: center;
+}
+
+.countNumber {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 3rem + 6vw, 7rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.countLabel {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}

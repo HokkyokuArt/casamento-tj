@@ -1,0 +1,70 @@
+.section {
+  padding-top: var(--section-gap);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: 40rem;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 300;
+  line-height: 1.08;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1px;
+  background: var(--line); /* linhas finas entre os cartões */
+  border: 1px solid var(--line);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-height: 10rem;
+  padding: var(--space-5);
+  background: var(--bg);
+}
+
+.number {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-subtle);
+}
+
+.cardTitle {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.badge {
+  justify-self: start;
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-champagne);
+  border-radius: var(--radius-pill);
+  background: var(--color-linen);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

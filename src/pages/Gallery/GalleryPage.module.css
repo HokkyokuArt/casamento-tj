@@ -1,0 +1,60 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 30rem;
+  margin: var(--space-6) auto 0;
+  padding-block: var(--space-7);
+  text-align: center;
+}
+
+.stateTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.stateText {
+  color: var(--text-muted);
+}
+
+/* Moldura vazia, como um porta-retratos esperando a primeira foto */
+.emptyFrame {
+  position: relative;
+  width: 7rem;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+}
+
+.emptyFrame::after {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid var(--color-champagne);
+  border-radius: inherit;
+}
+
+.more {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: 6rem;
+  padding-top: var(--space-8);
+}
+
+.moreText {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  color: var(--text-muted);
+}

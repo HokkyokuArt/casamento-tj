@@ -1,0 +1,50 @@
+.wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  --confirm-line: var(--line-strong);
+  --confirm-text: var(--text-muted);
+}
+
+.wrap[data-tone='dark'] {
+  --confirm-line: rgba(251, 248, 243, 0.28);
+  --confirm-text: rgba(251, 248, 243, 0.85);
+}
+
+.button,
+.cancel {
+  min-height: 2.25rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.button {
+  border: 1px solid var(--confirm-line);
+  color: var(--confirm-text);
+}
+
+.button:hover:not([disabled]),
+.button[data-confirming='true'] {
+  border-color: var(--color-rust-error);
+  background: var(--color-rust-error);
+  color: var(--color-ivory);
+}
+
+.button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.cancel {
+  color: var(--confirm-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

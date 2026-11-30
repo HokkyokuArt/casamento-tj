@@ -1,0 +1,136 @@
+.page {
+  max-width: calc(52rem + var(--gutter) * 2);
+}
+
+.banner {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border-left: 2px solid var(--color-rust-error);
+  background: rgba(162, 59, 44, 0.06);
+  font-size: var(--text-sm);
+}
+
+.bannerSoft {
+  border-left-color: var(--color-sand);
+  background: var(--color-linen);
+}
+
+.resultWrap {
+  margin-bottom: var(--space-7);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.step {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.step[disabled] {
+  opacity: 0.85;
+}
+
+.stepLegend {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.stepNumber {
+  min-width: 1.75rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.input {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--text-subtle);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.input:focus-visible {
+  box-shadow: none;
+}
+
+.input[aria-invalid='true'] {
+  border-bottom-color: var(--color-rust-error);
+}
+
+.fieldHelp {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.fieldError {
+  font-size: var(--text-sm);
+  color: var(--color-rust-error);
+}
+
+.submitArea {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.privacy {
+  padding: var(--space-4) var(--space-5);
+  border-left: 2px solid var(--accent);
+  background: var(--color-ember-tint);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.privacy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.submitArea :global(.button) {
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .submitArea {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .submitArea :global(.button) {
+    width: auto;
+  }
+}
+
+.step[hidden] {
+  display: none;
+}
