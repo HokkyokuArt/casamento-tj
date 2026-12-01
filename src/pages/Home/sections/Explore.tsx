@@ -3,6 +3,11 @@ import styles from './Explore.module.css';
 
 const ENTRIES = [
   {
+    to: '/nossa-historia',
+    title: 'Nossa história',
+    description: 'Do macarrão ao hashi: como uma história improvável chegou até aqui.',
+  },
+  {
     to: '/galeria',
     title: 'Galeria',
     description: 'Fotos e vídeos compartilhados pelos convidados.',

@@ -2,13 +2,10 @@ import styles from './Upcoming.module.css';
 
 /**
  * Capítulos que ainda serão escritos.
- * Quando um conteúdo ficar pronto, crie a seção própria (ex.: `OurStory.tsx`)
- * ao lado desta, adicione-a em HomePage.tsx e remova o item desta lista.
+ * Quando um conteúdo ficar pronto, crie a seção ou página própria
+ * (como foi feito com "Nossa história", em /nossa-historia) e remova o item desta lista.
  */
 const CHAPTERS = [
-  { title: 'Nossa história', hint: 'De onde viemos, até aqui.' },
-  { title: 'Como nos conhecemos', hint: 'O começo de tudo.' },
-  { title: 'Linha do tempo', hint: 'Os capítulos do nosso relacionamento.' },
   { title: 'Fotos do casal', hint: 'Alguns dos nossos retratos favoritos.' },
   { title: 'Cerimônia & recepção', hint: 'Horários e programação do dia.' },
   { title: 'Localização', hint: 'Como chegar e onde estacionar.' },

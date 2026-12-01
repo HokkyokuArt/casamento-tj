@@ -18,3 +18,6 @@ npm-debug.log*
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Originais das fotos (com metadados/GPS) — não publicar
+fotos-originais/

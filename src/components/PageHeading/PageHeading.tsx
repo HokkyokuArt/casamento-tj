@@ -9,7 +9,7 @@ interface PageHeadingProps {
   lead?: ReactNode;
 }
 
-/** Cabeçalho editorial das páginas internas (Galeria, Enviar, Presente). */
+/** Cabeçalho editorial das páginas internas (Nossa história, Galeria, Enviar, Presente). */
 export function PageHeading({ index, eyebrow, title, lead }: PageHeadingProps) {
   return (
     <header className={styles.heading}>

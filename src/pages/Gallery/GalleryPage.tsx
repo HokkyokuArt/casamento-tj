@@ -34,7 +34,7 @@ export function GalleryPage() {
       <title>Galeria · Tiemi & Jean</title>
 
       <PageHeading
-        index="01"
+        index="02"
         eyebrow="Galeria"
         title={
           <>

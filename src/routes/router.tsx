@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import App from '../App';
 import { HomePage } from '../pages/Home/HomePage';
+import { StoryPage } from '../pages/Story/StoryPage';
 import { GalleryPage } from '../pages/Gallery/GalleryPage';
 import { UploadPage } from '../pages/Upload/UploadPage';
 import { PixPage } from '../pages/Pix/PixPage';
@@ -12,6 +13,7 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'nossa-historia', element: <StoryPage /> },
       { path: 'galeria', element: <GalleryPage /> },
       { path: 'upload', element: <UploadPage /> },
       { path: 'pix', element: <PixPage /> },

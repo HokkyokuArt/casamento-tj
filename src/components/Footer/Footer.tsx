@@ -15,6 +15,9 @@ export function Footer() {
 
         <ul className={styles.links}>
           <li>
+            <Link to="/nossa-historia">Nossa história</Link>
+          </li>
+          <li>
             <Link to="/galeria">Galeria</Link>
           </li>
           <li>

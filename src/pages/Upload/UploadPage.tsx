@@ -119,7 +119,7 @@ export function UploadPage() {
       <title>Enviar fotos · Tiemi & Jean</title>
 
       <PageHeading
-        index="02"
+        index="03"
         eyebrow="Envie suas fotos"
         title={
           <>
