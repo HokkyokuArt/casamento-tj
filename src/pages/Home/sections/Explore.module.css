@@ -1,6 +1,35 @@
+/* Faixa bege-linho de ponta a ponta: muda levemente o tom da página, sem sair da paleta */
 .section {
-  padding-top: var(--section-gap);
+  position: relative;
+  margin-top: var(--section-gap);
+  padding-block: var(--section-gap);
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(55% 45% at 100% 0%, rgba(180, 83, 42, 0.05), transparent 70%),
+    var(--color-linen);
 }
+
+.inner {
+  position: relative;
+}
+
+/* "&" gigante e quase transparente ao fundo */
+.watermark {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.32em;
+  font-family: var(--font-display);
+  font-size: clamp(18rem, 10rem + 30vw, 40rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(180, 83, 42, 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+
 
 .header {
   display: grid;
@@ -17,6 +46,11 @@
   list-style: none;
   padding: 0;
   border-top: 1px solid var(--line-strong);
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .entry {

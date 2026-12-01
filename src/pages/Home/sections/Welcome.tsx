@@ -47,11 +47,13 @@ export function Welcome() {
           </h2>
           <div className={styles.body} data-reveal>
             <p>
-              Este é o nosso cantinho para reunir os momentos do casamento vistos pelos olhos de quem esteve com a
-              gente. Um abraço, um brinde, a pista cheia: cada registro conta um pedacinho da nossa história.
+              Este site é o nosso cantinho para tudo o que envolve o casamento: a nossa história (improvável, como você
+              vai ver), as informações do grande dia, o Pix para quem quiser nos presentear e, claro, a galeria com as
+              fotos e os vídeos de quem estiver com a gente.
             </p>
             <p>
-              Envie suas fotos e vídeos e reviva o dia na galeria, junto com todos os convidados.
+              Fique à vontade para explorar. E, no dia, não se esqueça: cada registro que você enviar ajuda a contar o
+              próximo capítulo dessa história.
             </p>
           </div>
           <p className={styles.signature} data-reveal>

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { usePageAnimations } from '../../animations/usePageAnimations';
 import { Hero } from './sections/Hero';
+import { Ribbon } from './sections/Ribbon';
 import { Welcome } from './sections/Welcome';
 import { Explore } from './sections/Explore';
 import { Upcoming } from './sections/Upcoming';
@@ -17,6 +18,7 @@ export function HomePage() {
     <div ref={scope}>
       <title>Tiemi & Jean · 19.12.2026</title>
       <Hero />
+      <Ribbon />
       <Welcome />
       <Explore />
       <Upcoming />

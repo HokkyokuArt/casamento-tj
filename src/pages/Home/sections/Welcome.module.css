@@ -50,6 +50,7 @@
 }
 
 .countdown {
+  position: relative;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -59,10 +60,24 @@
   width: 100%;
   justify-self: center;
   padding: var(--space-6);
-  border: 1px solid var(--line);
   border-radius: 999px 999px var(--radius-sm) var(--radius-sm); /* arco */
-  background: linear-gradient(180deg, var(--color-linen), var(--surface));
+  background:
+    radial-gradient(70% 45% at 50% 30%, rgba(180, 83, 42, 0.07), transparent 70%),
+    linear-gradient(180deg, var(--surface) 0%, var(--color-linen) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
   text-align: center;
+  overflow: hidden;
+}
+
+.countdown::before {
+  /* linha interna do arco, como no hero */
+  content: '';
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgba(160, 136, 112, 0.3);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .countNumber {
@@ -80,9 +95,16 @@
   color: var(--text-muted);
 }
 
+/* Desktop: contador à esquerda, texto à direita.
+   A ordem no HTML continua texto → contador (leitura natural no celular e em leitores de tela). */
 @media (min-width: 56rem) {
   .grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     align-items: center;
+  }
+
+  .countdown {
+    order: -1;
+    justify-self: start;
   }
 }

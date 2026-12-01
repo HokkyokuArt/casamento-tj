@@ -1,8 +1,39 @@
 .hero {
   position: relative;
+  isolation: isolate;
   min-height: calc(100svh - var(--header-height));
   display: flex;
   overflow: hidden;
+}
+
+/*
+ * Fundo de papel de aquarela, em sintonia com a ilustração da noiva (tudo dentro da paleta):
+ *   1. granulação fina de fibra de papel
+ *   2. textura irregular de papel prensado (manchas champagne muito leves)
+ *   3. lavagens de aquarela: champagne nos cantos, laranja queimado perto do desenho
+ *      e um sálvia discreto, o verde das folhas do buquê
+ * Ruído em SVG inline: sem requisições extras e com emenda invisível entre os blocos.
+ */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .33 0 0 0 0 .27 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .835 0 0 0 0 .757 0 0 0 0 .631 .4 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+    radial-gradient(42% 38% at 6% 10%, rgba(232, 217, 193, 0.4), transparent 72%),
+    radial-gradient(34% 40% at 88% 34%, rgba(180, 83, 42, 0.04), transparent 70%),
+    radial-gradient(38% 34% at 10% 92%, rgba(102, 119, 90, 0.04), transparent 72%),
+    radial-gradient(55% 45% at 64% 104%, rgba(232, 217, 193, 0.38), transparent 72%);
+  background-size:
+    220px 220px,
+    520px 520px,
+    auto,
+    auto,
+    auto,
+    auto;
 }
 
 .inner {
@@ -38,6 +69,8 @@
   font-weight: 300;
   line-height: var(--leading-tight);
   letter-spacing: -0.025em;
+  /* celular e tablet em pé: nomes centralizados no eixo da página, alinhados com o desenho */
+  justify-items: center;
 }
 
 .mask {
@@ -49,7 +82,7 @@
 }
 
 .maskRight {
-  justify-self: end;
+  justify-self: center;
 }
 
 .name {
@@ -83,6 +116,70 @@
   height: 0.95em;
   border: 1px solid var(--color-sand);
   border-radius: 50%;
+}
+
+/* ── Palco: nomes + ilustração ─────────────────────────────── */
+.stage {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.artwork {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 22rem);
+  justify-self: center;
+  margin: 0;
+}
+
+/* Arco champagne atrás do casal, com um "sol" laranja suave: janela do convite */
+.arch {
+  position: absolute;
+  inset: 12% 4% 2.2rem;
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+  background:
+    radial-gradient(120% 70% at 50% 100%, rgba(232, 217, 193, 0.95), transparent 70%),
+    linear-gradient(180deg, var(--color-linen) 0%, var(--color-champagne) 100%);
+  overflow: hidden;
+}
+
+.arch::after {
+  /* segunda linha do arco, deslocada: detalhe de papelaria */
+  content: '';
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgba(160, 136, 112, 0.45);
+  border-radius: inherit;
+}
+
+.sun {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 83, 42, 0.22), rgba(180, 83, 42, 0) 68%);
+  transform: translateX(-50%);
+}
+
+.drawing {
+  position: relative;
+  display: block;
+  width: 88%;
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgba(58, 43, 34, 0.12));
+}
+
+.credit {
+  position: relative;
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-style: italic;
+  color: var(--text-muted);
 }
 
 /* ── Data ──────────────────────────────────────────────────── */
@@ -154,17 +251,6 @@
 
 /* ── Tablet / desktop ──────────────────────────────────────── */
 @media (min-width: 48rem) {
-  .names {
-    grid-template-columns: auto auto auto;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .ampersand {
-    margin-block: 0;
-    margin-inline: 0.05em;
-  }
-
   .meta {
     grid-template-columns: 1fr auto;
     align-items: end;
@@ -175,6 +261,28 @@
   }
 
   .scrollCue {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 56rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  /* ao lado do desenho: Tiemi à esquerda, Jean à direita */
+  .names {
+    font-size: clamp(5rem, 1rem + 8.4vw, 10rem);
+    justify-items: start;
+  }
+
+  .maskRight {
+    justify-self: end;
+  }
+
+  .artwork {
+    width: min(100%, 27rem);
     justify-self: end;
   }
 }

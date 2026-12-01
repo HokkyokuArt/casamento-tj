@@ -21,7 +21,7 @@ export function Upcoming() {
             Próximos capítulos
           </p>
           <h2 id="upcoming-title" className={styles.title} data-reveal>
-            Ainda estamos escrevendo <em>esta parte.</em>
+            Os detalhes do grande dia <em>chegam em breve.</em>
           </h2>
         </div>
 

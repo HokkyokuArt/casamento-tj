@@ -10,12 +10,12 @@ const ENTRIES = [
   {
     to: '/galeria',
     title: 'Galeria',
-    description: 'Fotos e vídeos compartilhados pelos convidados.',
+    description: 'As fotos e os vídeos do grande dia, vistos pelos olhos de quem esteve lá.',
   },
   {
     to: '/upload',
     title: 'Envie suas fotos',
-    description: 'Compartilhe seus registros do nosso dia. Sem cadastro, só o seu nome.',
+    description: 'No dia e depois dele, compartilhe seus registros. Sem cadastro, só o seu nome.',
   },
   {
     to: '/pix',
@@ -27,7 +27,10 @@ const ENTRIES = [
 export function Explore() {
   return (
     <section className={styles.section} aria-labelledby="explore-title">
-      <div className="container">
+      <span className={styles.watermark} aria-hidden="true">
+        &amp;
+      </span>
+      <div className={`container ${styles.inner}`}>
         <div className={styles.header}>
           <p className="eyebrow" data-reveal>
             Índice
