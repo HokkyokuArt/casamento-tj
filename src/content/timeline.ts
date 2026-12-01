@@ -275,5 +275,8 @@ export const TIMELINE: TimelineEntry[] = [
     when: "time skip",
     title: "Preparativos e tudo mais",
     text: "Deu trabalho fazer o convite e o site… mas nem se compara à dor de cabeça de pensar nos convidados e tudo mais. Mas deu certo! Ufa!",
+    photos: [
+      { file: "cartorio.jpg", caption: "Algumas senhas pra marcar no cartório" },
+    ],
   },
 ];
