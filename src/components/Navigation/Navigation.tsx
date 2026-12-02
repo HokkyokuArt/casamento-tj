@@ -15,6 +15,9 @@ const LINKS = [
   { to: '/pix', label: 'Presente' },
 ];
 
+/** Largura a partir da qual aparece o menu completo (igual à do CSS). */
+const DESKTOP_MENU_QUERY = '(min-width: 72rem)';
+
 export function Navigation() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -55,6 +58,16 @@ export function Navigation() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
+
+  // Se a janela for alargada com o menu aberto, fecha (senão a página ficaria sem rolagem)
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_MENU_QUERY);
+    const onChange = () => {
+      if (media.matches) setOpen(false);
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
 
   const close = () => setOpen(false);
 

@@ -143,7 +143,9 @@
   color: var(--text-muted);
 }
 
-@media (min-width: 48rem) {
+/* Menu completo só em telas largas; celular e tablet (inclusive deitado) usam o botão "Menu".
+   Mantenha igual a DESKTOP_MENU_QUERY em Navigation.tsx. */
+@media (min-width: 72rem) {
   .inline {
     display: flex;
   }
