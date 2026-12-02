@@ -18,6 +18,12 @@ export function Footer() {
             <Link to="/nossa-historia">Nossa história</Link>
           </li>
           <li>
+            <Link to="/o-grande-dia">O grande dia</Link>
+          </li>
+          <li>
+            <Link to="/transmissao">Transmissão</Link>
+          </li>
+          <li>
             <Link to="/galeria">Galeria</Link>
           </li>
           <li>

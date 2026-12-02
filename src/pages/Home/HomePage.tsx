@@ -1,14 +1,13 @@
 import { useRef } from 'react';
 import { usePageAnimations } from '../../animations/usePageAnimations';
+import { Explore } from './sections/Explore';
 import { Hero } from './sections/Hero';
 import { Ribbon } from './sections/Ribbon';
 import { Welcome } from './sections/Welcome';
-import { Explore } from './sections/Explore';
-import { Upcoming } from './sections/Upcoming';
 
 /**
- * Página inicial montada por seções independentes.
- * Novas seções (história, cerimônia, localização…) entram aqui, na ordem desejada.
+ * Página inicial: abertura, boas-vindas e o índice que leva às outras páginas.
+ * As informações do dia ficam em /o-grande-dia.
  */
 export function HomePage() {
   const scope = useRef<HTMLDivElement>(null);
@@ -21,7 +20,6 @@ export function HomePage() {
       <Ribbon />
       <Welcome />
       <Explore />
-      <Upcoming />
     </div>
   );
 }

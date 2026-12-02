@@ -1,0 +1,158 @@
+.section {
+  padding-top: var(--section-gap);
+  scroll-margin-top: var(--header-height);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+/* Mesmo padrão das outras seções: nome da seção em cima, título grande embaixo */
+.title {
+  font-size: var(--text-section);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.weekday {
+  text-transform: capitalize;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+/* Três momentos ligados por uma linha fina: vertical no celular, horizontal no computador */
+.steps {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+  border-left: 1px solid var(--line-strong);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start; /* passos com menos linhas não esticam: todos alinhados pelo topo */
+  gap: var(--space-1);
+}
+
+/* Marcador na linha */
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0.95em; /* no celular, alinhado ao meio do horário */
+  left: calc(var(--space-6) * -1);
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateX(-50%);
+}
+
+.step:first-child::before {
+  background: var(--accent);
+}
+
+.when {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.stepTitle {
+  margin-top: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+/* Momentos de cada bloco: lista leve, com um traço fino no lugar do marcador */
+.moments {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.moments li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.moments li::before {
+  content: '';
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--color-sand);
+}
+
+/* Sugestão: itálica e suave, para soar como um convite, não como uma regra */
+.tip {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 22rem;
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.tipMark {
+  flex-shrink: 0;
+  padding-top: 0.2em;
+  font-family: var(--font-body);
+  font-size: 0.6em;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.note {
+  margin-top: var(--space-7);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.note strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.link {
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding: var(--space-6) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .step::before {
+    top: calc(var(--space-6) * -1);
+    left: 0;
+    transform: translateY(-50%);
+  }
+}

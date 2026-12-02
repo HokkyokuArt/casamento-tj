@@ -1,20 +1,32 @@
-/* Faixa bege-linho de ponta a ponta: muda levemente o tom da página, sem sair da paleta */
+/*
+ * Faixa do índice em "papel de aquarela" (a mesma textura do topo da home), sobre um branco-papel:
+ * mais clara que o marfim das seções e diferente do bege-linho do rodapé.
+ * É o último bloco da home: encosta no rodapé (anula o espaço que ele deixa acima de si),
+ * e a linha fina do rodapé faz a separação.
+ */
 .section {
   position: relative;
-  margin-top: var(--section-gap);
-  padding-block: var(--section-gap);
   overflow: hidden;
-  border-block: 1px solid var(--line);
-  background:
-    radial-gradient(55% 45% at 100% 0%, rgba(180, 83, 42, 0.05), transparent 70%),
-    var(--color-linen);
+  margin-top: var(--section-gap);
+  margin-bottom: calc(var(--section-gap) * -1);
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line);
+  background-color: var(--surface);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .33 0 0 0 0 .27 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .835 0 0 0 0 .757 0 0 0 0 .631 .4 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+    radial-gradient(40% 50% at 96% 8%, rgba(232, 217, 193, 0.45), transparent 72%),
+    radial-gradient(36% 45% at 4% 96%, rgba(102, 119, 90, 0.05), transparent 72%),
+    radial-gradient(30% 40% at 70% 100%, rgba(180, 83, 42, 0.04), transparent 70%);
+  background-size:
+    220px 220px,
+    520px 520px,
+    auto,
+    auto,
+    auto;
 }
 
-.inner {
-  position: relative;
-}
-
-/* "&" gigante e quase transparente ao fundo */
+/* "&" gigante e quase transparente no canto da faixa */
 .watermark {
   position: absolute;
   right: -0.08em;
@@ -29,17 +41,26 @@
   user-select: none;
 }
 
+.inner {
+  position: relative;
+}
 
-
+/* Mesmo padrão das outras seções: nome da seção em cima, título grande embaixo */
 .header {
   display: grid;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
 }
 
 .title {
-  font-size: var(--text-2xl);
+  font-size: var(--text-section);
   font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.title em {
+  color: var(--accent);
 }
 
 .list {
@@ -121,11 +142,6 @@
 }
 
 @media (min-width: 48rem) {
-  .header {
-    grid-template-columns: 1fr 2fr;
-    align-items: baseline;
-  }
-
   .entry {
     grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr) auto;
     grid-template-areas: 'index title desc arrow';

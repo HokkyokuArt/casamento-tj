@@ -37,33 +37,35 @@ function Countdown() {
 export function Welcome() {
   return (
     <section id="boas-vindas" className={styles.section} aria-labelledby="welcome-title">
-      <div className={`container ${styles.grid}`}>
-        <div className={styles.text}>
-          <p className="eyebrow" data-reveal>
-            Boas-vindas
-          </p>
-          <h2 id="welcome-title" className={styles.title} data-reveal>
-            Que alegria ter você <em>aqui.</em>
-          </h2>
-          <div className={styles.body} data-reveal>
-            <p>
-              Este site é o nosso cantinho para tudo o que envolve o casamento: a nossa história (improvável, como você
-              vai ver), as informações do grande dia, o Pix para quem quiser nos presentear e, claro, a galeria com as
-              fotos e os vídeos de quem estiver com a gente.
+      <div className="container">
+        <div className={styles.grid}>
+          <div className={styles.text}>
+            <p className="eyebrow" data-reveal>
+              Boas-vindas
             </p>
-            <p>
-              Fique à vontade para explorar. E, no dia, não se esqueça: cada registro que você enviar ajuda a contar o
-              próximo capítulo dessa história.
+            <h2 id="welcome-title" className={styles.title} data-reveal>
+              Que alegria ter você <em>aqui!</em>
+            </h2>
+            <div className={styles.body} data-reveal>
+              <p>
+                Este site é o nosso cantinho para tudo o que envolve o casamento: a nossa história (improvável, como
+                você vai ver), as informações do grande dia, o Pix para quem quiser nos presentear e, claro, a galeria
+                com as fotos e os vídeos de quem estiver com a gente.
+              </p>
+              <p>
+                Fique à vontade para explorar. E, no dia, não se esqueça: cada registro que você enviar ajuda a contar o
+                próximo capítulo dessa história.
+              </p>
+            </div>
+            <p className={styles.signature} data-reveal>
+              Com carinho, <span className="names-accent">Tiemi</span> &amp; <span className="names-accent">Jean</span>
             </p>
           </div>
-          <p className={styles.signature} data-reveal>
-            Com carinho, <span className="names-accent">Tiemi</span> &amp; <span className="names-accent">Jean</span>
-          </p>
-        </div>
 
-        <aside className={styles.countdown} aria-label="Contagem regressiva" data-reveal>
-          <Countdown />
-        </aside>
+          <aside className={styles.countdown} aria-label="Contagem regressiva" data-reveal>
+            <Countdown />
+          </aside>
+        </div>
       </div>
     </section>
   );

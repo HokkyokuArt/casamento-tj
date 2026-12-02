@@ -7,12 +7,10 @@
 }
 
 /*
- * Fundo de papel de aquarela, em sintonia com a ilustração da noiva (tudo dentro da paleta):
- *   1. granulação fina de fibra de papel
- *   2. textura irregular de papel prensado (manchas champagne muito leves)
- *   3. lavagens de aquarela: champagne nos cantos, laranja queimado perto do desenho
- *      e um sálvia discreto, o verde das folhas do buquê
- * Ruído em SVG inline: sem requisições extras e com emenda invisível entre os blocos.
+ * Fundo suave de papel de convite, em sintonia com a ilustração da noiva (tudo dentro da paleta):
+ *   1. papel com fibras horizontais finas (efeito escovado) e relevo leve
+ *      (src/assets/textures/paper-relief.svg)
+ *   2. luzes muito difusas e sem borda: champagne vindo do canto e um calor leve atrás do desenho
  */
 .hero::before {
   content: '';
@@ -21,19 +19,26 @@
   z-index: -1;
   pointer-events: none;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .33 0 0 0 0 .27 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .835 0 0 0 0 .757 0 0 0 0 .631 .4 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
-    radial-gradient(42% 38% at 6% 10%, rgba(232, 217, 193, 0.4), transparent 72%),
-    radial-gradient(34% 40% at 88% 34%, rgba(180, 83, 42, 0.04), transparent 70%),
-    radial-gradient(38% 34% at 10% 92%, rgba(102, 119, 90, 0.04), transparent 72%),
-    radial-gradient(55% 45% at 64% 104%, rgba(232, 217, 193, 0.38), transparent 72%);
+    url('../../../assets/textures/paper-relief.svg'),
+    radial-gradient(70% 60% at 0% 0%, rgba(232, 217, 193, 0.42), transparent 70%),
+    radial-gradient(45% 55% at 82% 45%, rgba(226, 162, 126, 0.08), transparent 70%),
+    radial-gradient(80% 45% at 50% 105%, rgba(232, 217, 193, 0.32), transparent 70%);
   background-size:
-    220px 220px,
-    520px 520px,
-    auto,
+    320px 320px,
     auto,
     auto,
     auto;
+}
+
+/* Celular e tablet em pé: o desenho fica embaixo dos nomes, então o calor acompanha */
+@media (max-width: 55.99rem) {
+  .hero::before {
+    background-image:
+      url('../../../assets/textures/paper-relief.svg'),
+      radial-gradient(90% 40% at 0% 0%, rgba(232, 217, 193, 0.42), transparent 70%),
+      radial-gradient(80% 35% at 60% 68%, rgba(226, 162, 126, 0.08), transparent 70%),
+      radial-gradient(100% 30% at 50% 102%, rgba(232, 217, 193, 0.32), transparent 70%);
+  }
 }
 
 .inner {
@@ -134,10 +139,20 @@
   margin: 0;
 }
 
+/* "Cartão" com o arco e o desenho: no computador, inclina acompanhando o mouse (Hero.tsx) */
+.card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 /* Arco champagne atrás do casal, com um "sol" laranja suave: janela do convite */
 .arch {
   position: absolute;
-  inset: 12% 4% 2.2rem;
+  inset: 13% 4% 0;
   border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
   background:
     radial-gradient(120% 70% at 50% 100%, rgba(232, 217, 193, 0.95), transparent 70%),
@@ -163,6 +178,24 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(180, 83, 42, 0.22), rgba(180, 83, 42, 0) 68%);
   transform: translateX(-50%);
+}
+
+/* Reflexo de luz que acompanha o mouse sobre o arco (só aparece com o mouse em cima) */
+.glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 30%),
+    rgba(255, 253, 249, 0.6),
+    rgba(255, 253, 249, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  pointer-events: none;
+}
+
+.card[data-hover] .glare {
+  opacity: 1;
 }
 
 .drawing {

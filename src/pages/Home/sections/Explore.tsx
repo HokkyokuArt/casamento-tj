@@ -1,11 +1,27 @@
 import { Link } from 'react-router-dom';
 import styles from './Explore.module.css';
 
-const ENTRIES = [
+interface Entry {
+  to: string;
+  title: string;
+  description: string;
+}
+
+const ENTRIES: Entry[] = [
   {
     to: '/nossa-historia',
     title: 'Nossa história',
     description: 'Do macarrão ao hashi: como uma história improvável chegou até aqui.',
+  },
+  {
+    to: '/o-grande-dia',
+    title: 'O grande dia',
+    description: 'Programação, localização e alguns detalhes para os convidados.',
+  },
+  {
+    to: '/transmissao',
+    title: 'Transmissão',
+    description: 'Não vai poder estar presente? Assista à cerimônia ao vivo pelo Zoom, de onde estiver.',
   },
   {
     to: '/galeria',
@@ -36,7 +52,7 @@ export function Explore() {
             Índice
           </p>
           <h2 id="explore-title" className={styles.title} data-reveal>
-            Por onde começar
+            Por onde <em>começar</em>
           </h2>
         </div>
 

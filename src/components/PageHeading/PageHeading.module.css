@@ -18,9 +18,17 @@
   background: var(--line-strong);
 }
 
+/*
+ * Máscara da animação de entrada do título (ele sobe de dentro dela).
+ * A folga embaixo é calculada no tamanho do título (font-size igual ao dele) para não cortar
+ * as letras que descem abaixo da linha (g, p, ç, j), principalmente no itálico; a margem
+ * negativa compensa a folga, sem mudar o espaçamento até o texto de baixo.
+ */
 .titleMask {
   overflow: hidden;
-  padding-bottom: 0.08em; /* evita cortar descendentes (g, p, y) */
+  font-size: var(--text-3xl);
+  padding-bottom: 0.24em;
+  margin-bottom: -0.16em;
 }
 
 .title {

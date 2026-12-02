@@ -8,6 +8,8 @@ import styles from './Navigation.module.css';
 const LINKS = [
   { to: '/', label: 'Início', end: true },
   { to: '/nossa-historia', label: 'Nossa história' },
+  { to: '/o-grande-dia', label: 'O grande dia' },
+  { to: '/transmissao', label: 'Transmissão' },
   { to: '/galeria', label: 'Galeria' },
   { to: '/upload', label: 'Enviar fotos' },
   { to: '/pix', label: 'Presente' },

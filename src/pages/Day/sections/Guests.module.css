@@ -1,0 +1,115 @@
+.section {
+  padding-top: var(--section-gap);
+  scroll-margin-top: var(--header-height);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+/* Mesmo padrão das outras seções: nome da seção em cima, título grande embaixo */
+.title {
+  font-size: var(--text-section);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+/* Faixas horizontais separadas por linhas finas, como o índice "Por onde começar" */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  grid-template-areas:
+    'title'
+    'content';
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.rowTitle {
+  grid-area: title;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.content {
+  grid-area: content;
+  display: grid;
+  gap: var(--space-3);
+  max-width: 40rem;
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 300;
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+}
+
+.content strong {
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* Lista com o mesmo traço fino dos momentos da programação */
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  top: 0.85em;
+  left: 0;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--color-sand);
+}
+
+.link {
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+}
+
+/* Computador: número | título | conteúdo, tudo na mesma faixa */
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    grid-template-areas: 'title content';
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+
+  .content {
+    padding-top: 0.35rem; /* alinha a primeira linha do texto com o título */
+  }
+}

@@ -42,6 +42,7 @@
   --text-xl: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
   --text-2xl: clamp(2rem, 1.5rem + 2.2vw, 3.2rem);
   --text-3xl: clamp(2.6rem, 1.8rem + 4vw, 5rem);
+  --text-section: clamp(2.3rem, 1.7rem + 2.6vw, 4rem); /* títulos das seções da página inicial */
   --text-display: clamp(4.4rem, 2.4rem + 11vw, 11.5rem);
 
   --leading-tight: 0.92;

@@ -49,7 +49,7 @@ export function PixPage() {
       <title>Presente · Tiemi & Jean</title>
 
       <PageHeading
-        index="04"
+        index="06"
         eyebrow="Presente"
         title={
           <>
