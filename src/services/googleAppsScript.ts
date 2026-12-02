@@ -17,6 +17,7 @@
  */
 
 import { config } from '../config';
+import { getCurrentLang, getDictionary } from '../i18n';
 import type { GalleryPage, Media, ServerHealth } from '../types/media';
 
 // ---------------------------------------------------------------------------
@@ -39,9 +40,17 @@ export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
 }
 
+/**
+ * Mensagem de erro para mostrar ao convidado, no idioma atual.
+ * Em português, usa a mensagem original (o servidor já responde em português);
+ * em japonês, traduz pelo código do erro.
+ */
 export function getErrorMessage(error: unknown): string {
-  if (error instanceof AppsScriptError) return error.message;
-  return 'Algo deu errado. Tente novamente.';
+  const dictionary = getDictionary();
+  if (getCurrentLang() === 'pt') {
+    return error instanceof AppsScriptError ? error.message : 'Algo deu errado. Tente novamente.';
+  }
+  return (error instanceof AppsScriptError && dictionary.errors[error.code]) || dictionary.genericError;
 }
 
 export function isAppsScriptConfigured(): boolean {

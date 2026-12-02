@@ -1,3 +1,4 @@
+import { getDictionary } from '../i18n';
 import { config } from '../config';
 import { formatBytes } from './format';
 
@@ -60,10 +61,9 @@ export function canPreviewInBrowser(mimeType: string): boolean {
 
 /** Retorna a mensagem de erro, ou null se o arquivo for aceito. */
 export function validateFile(file: File, mimeType: string | null): string | null {
-  if (!mimeType) return `Formato não aceito. Use ${ACCEPTED_FORMATS_LABEL}.`;
-  if (file.size === 0) return 'Arquivo vazio.';
-  if (file.size > config.maxFileSizeBytes) {
-    return `Maior que o limite de ${formatBytes(config.maxFileSizeBytes)}.`;
-  }
+  const { fileErrors, formats } = getDictionary().upload;
+  if (!mimeType) return fileErrors.format(formats);
+  if (file.size === 0) return fileErrors.empty;
+  if (file.size > config.maxFileSizeBytes) return fileErrors.tooLarge(formatBytes(config.maxFileSizeBytes));
   return null;
 }

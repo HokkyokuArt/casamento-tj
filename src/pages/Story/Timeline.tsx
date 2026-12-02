@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from '../../animations/gsap';
 import { config } from '../../config';
 import { TIMELINE, type TimelineEntry } from '../../content/timeline';
+import { TIMELINE_JA } from '../../content/timeline.ja';
+import { useI18n, type Lang } from '../../i18n';
 import { formatLongDate } from '../../utils/format';
 import styles from './Timeline.module.css';
 
@@ -29,19 +31,46 @@ function resolvePhotos(entry: TimelineEntry): ResolvedPhoto[] {
         console.warn(`[linha do tempo] Foto não encontrada em src/assets/timeline/: ${photo.file}`);
       return [];
     }
-    return [{ src, alt: photo.alt ?? entry.title, caption: photo.caption }];
+    return [{ src, alt: (photo.alt ?? entry.title).replace(/\*/g, ''), caption: photo.caption }];
   });
 }
 
-// Marcos com as fotos já resolvidas (uma vez só, ao carregar o módulo) e o marco final automático
-const ENTRIES: (TimelineEntry & { resolvedPhotos: ResolvedPhoto[] })[] = [
-  ...TIMELINE,
-  {
-    when: formatLongDate(config.weddingDate),
-    title: 'O grande dia',
-    text: 'E o próximo capítulo a gente escreve junto com vocês.',
-  },
-].map((entry) => ({ ...entry, resolvedPhotos: resolvePhotos(entry) }));
+type DisplayEntry = { when: string; title: string; text?: string; resolvedPhotos: ResolvedPhoto[] };
+
+// Marcos em português com as fotos já resolvidas (uma vez só, ao carregar o módulo)
+const BASE_ENTRIES: DisplayEntry[] = TIMELINE.map((entry) => ({ ...entry, resolvedPhotos: resolvePhotos(entry) }));
+
+if (import.meta.env.DEV && TIMELINE_JA.length !== TIMELINE.length) {
+  console.warn(
+    `[linha do tempo] timeline.ts tem ${TIMELINE.length} marcos e timeline.ja.ts tem ${TIMELINE_JA.length}: mantenha os dois na mesma ordem e quantidade.`,
+  );
+}
+
+/** Marcos no idioma escolhido. Em japonês, os textos vêm de timeline.ja.ts (mesma ordem) e as fotos, daqui. */
+function localizedEntries(lang: Lang): DisplayEntry[] {
+  if (lang === 'pt') return BASE_ENTRIES;
+  return BASE_ENTRIES.map((entry, index) => {
+    const ja = TIMELINE_JA[index];
+    if (!ja) return entry;
+    return {
+      when: ja.when,
+      title: ja.title,
+      text: ja.text,
+      resolvedPhotos: entry.resolvedPhotos.map((photo, photoIndex) => ({
+        ...photo,
+        alt: ja.title.replace(/\*/g, ''),
+        caption: ja.captions?.[photoIndex] ?? photo.caption,
+      })),
+    };
+  });
+}
+
+/** Trechos entre asteriscos viram itálico: "um *Le Petit Prince* da fonte". */
+function renderInline(text: string): ReactNode {
+  const parts = text.split(/\*([^*]+)\*/);
+  if (parts.length === 1) return text;
+  return parts.map((part, index) => (index % 2 === 1 ? <em key={index}>{part}</em> : part));
+}
 
 // Fotos carregam depois do layout: recalcula as posições das animações de rolagem
 let refreshTimer = 0;
@@ -58,6 +87,21 @@ export function Timeline() {
   const scope = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoomed, setZoomed] = useState<ResolvedPhoto | null>(null);
+  const { t, lang, locale } = useI18n();
+
+  // Marcos no idioma atual + o marco final automático, com a data do casamento
+  const entries = useMemo<DisplayEntry[]>(
+    () => [
+      ...localizedEntries(lang),
+      {
+        when: formatLongDate(config.weddingDate, locale),
+        title: t.story.timeline.finalTitle,
+        text: t.story.timeline.finalText,
+        resolvedPhotos: [],
+      },
+    ],
+    [lang, locale, t],
+  );
 
   useGSAP(
     () => {
@@ -90,18 +134,19 @@ export function Timeline() {
     <section ref={scope} id="linha-do-tempo" className={styles.section} aria-labelledby="timeline-title">
       <div className={styles.header}>
         <p className="eyebrow" data-reveal>
-          Linha do tempo
+          {t.story.timeline.eyebrow}
         </p>
         <h2 id="timeline-title" className={styles.title} data-reveal>
-          Os capítulos <em>até aqui.</em>
+          {t.story.timeline.heading.before}
+          <em>{t.story.timeline.heading.accent}</em>
         </h2>
       </div>
 
       <div className={styles.track} data-timeline="list">
         <span className={styles.line} data-timeline="line" aria-hidden="true" />
         <ol className={styles.list}>
-          {ENTRIES.map((entry, index) => {
-            const isFinal = index === ENTRIES.length - 1;
+          {entries.map((entry, index) => {
+            const isFinal = index === entries.length - 1;
             const photos = entry.resolvedPhotos;
             return (
               <li
@@ -113,8 +158,8 @@ export function Timeline() {
                 <span className={styles.dot} aria-hidden="true" />
                 <div className={styles.content}>
                   <p className={styles.when}>{entry.when}</p>
-                  <h3 className={styles.itemTitle}>{entry.title}</h3>
-                  {entry.text ? <p className={styles.text}>{entry.text}</p> : null}
+                  <h3 className={styles.itemTitle}>{renderInline(entry.title)}</h3>
+                  {entry.text ? <p className={styles.text}>{renderInline(entry.text)}</p> : null}
                   {photos.length > 0 ? (
                     <div className={styles.photos} data-count={Math.min(photos.length, 3)}>
                       {photos.map((photo) => (
@@ -123,7 +168,7 @@ export function Timeline() {
                             type="button"
                             className={styles.photoButton}
                             onClick={() => setZoomed(photo)}
-                            aria-label={`Ampliar foto: ${photo.alt}`}
+                            aria-label={t.story.timeline.zoom(photo.alt)}
                           >
                             <img
                               src={photo.src}
@@ -133,7 +178,7 @@ export function Timeline() {
                               onLoad={refreshScrollPositions}
                             />
                           </button>
-                          {photo.caption ? <figcaption className={styles.caption}>{photo.caption}</figcaption> : null}
+                          {photo.caption ? <figcaption className={styles.caption}>{renderInline(photo.caption)}</figcaption> : null}
                         </figure>
                       ))}
                     </div>
@@ -148,7 +193,7 @@ export function Timeline() {
       <dialog
         ref={dialogRef}
         className={styles.lightbox}
-        aria-label={zoomed?.alt ?? 'Foto ampliada'}
+        aria-label={zoomed?.alt ?? t.story.timeline.zoomed}
         onClose={() => setZoomed(null)}
         onClick={(event) => {
           // Clique fora da foto (no fundo) fecha
@@ -158,11 +203,11 @@ export function Timeline() {
         {zoomed ? (
           <figure className={styles.lightboxFigure}>
             <img src={zoomed.src} alt={zoomed.alt} />
-            {zoomed.caption ? <figcaption>{zoomed.caption}</figcaption> : null}
+            {zoomed.caption ? <figcaption>{renderInline(zoomed.caption)}</figcaption> : null}
           </figure>
         ) : null}
         <button type="button" className={styles.lightboxClose} onClick={() => setZoomed(null)}>
-          Fechar
+          {t.common.close}
         </button>
       </dialog>
     </section>

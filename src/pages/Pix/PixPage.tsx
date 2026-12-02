@@ -4,17 +4,13 @@ import { usePageAnimations } from '../../animations/usePageAnimations';
 import { PageHeading } from '../../components/PageHeading/PageHeading';
 import { QrCode } from '../../components/QrCode/QrCode';
 import { config } from '../../config';
+import { useI18n } from '../../i18n';
 import { copyText } from '../../utils/clipboard';
 import { buildPixPayload } from '../../utils/pix';
 import styles from './PixPage.module.css';
 
 type Copied = 'code' | 'key' | 'failed' | null;
 
-const FEEDBACK: Record<Exclude<Copied, null>, string> = {
-  code: 'Código copiado! Agora abra o app do banco e escolha “Pix copia e cola”.',
-  key: 'Chave copiada! No app do banco, escolha pagar com chave Pix e cole.',
-  failed: 'Não foi possível copiar automaticamente. Selecione o código abaixo e copie manualmente.',
-};
 
 /**
  * Página de presente via Pix.
@@ -22,6 +18,8 @@ const FEEDBACK: Record<Exclude<Copied, null>, string> = {
  * sem valor fixo: quem contribui escolhe o valor no app do banco.
  */
 export function PixPage() {
+  const { t } = useI18n();
+  const x = t.pix;
   const scope = useRef<HTMLDivElement>(null);
   usePageAnimations(scope);
 
@@ -46,48 +44,49 @@ export function PixPage() {
 
   return (
     <div ref={scope} className="container">
-      <title>Presente · Tiemi & Jean</title>
+      <title>{t.meta.pageTitle(x.title)}</title>
 
       <PageHeading
         index="06"
-        eyebrow="Presente"
+        eyebrow={x.eyebrow}
         title={
           <>
-            Um gesto de <em>carinho</em>
+            {x.heading.before}
+            <em>{x.heading.accent}</em>
           </>
         }
-        lead="Sua presença é o nosso maior presente. Para quem quiser nos presentear de outra forma, deixamos aqui o nosso Pix. Qualquer valor é recebido com muito carinho."
+        lead={x.lead}
       />
 
-      <section className={styles.card} aria-label="Contribuição via Pix" data-reveal>
+      <section className={styles.card} aria-label={x.cardAria} data-reveal>
         <figure className={styles.qr}>
-          <QrCode value={payload} label={`QR Code Pix para ${holderName}`} className={styles.qrImage} />
-          <figcaption className={styles.qrCaption}>Aponte a câmera do app do banco</figcaption>
+          <QrCode value={payload} label={x.qrLabel(holderName)} className={styles.qrImage} />
+          <figcaption className={styles.qrCaption}>{x.qrCaption}</figcaption>
         </figure>
 
         <div className={styles.body}>
           <dl className={styles.details}>
             <div className={styles.detail}>
-              <dt>Titular</dt>
+              <dt>{x.holder}</dt>
               <dd className={styles.holder}>{holderName}</dd>
             </div>
             <div className={styles.detail}>
-              <dt>Chave Pix (aleatória)</dt>
+              <dt>{x.key}</dt>
               <dd className={styles.key}>{key}</dd>
             </div>
           </dl>
 
           <div className={styles.actions}>
             <button type="button" className="button" onClick={() => void handleCopy('code')}>
-              Copiar Pix copia e cola
+              {x.copyCode}
             </button>
             <button type="button" className="button button--ghost" onClick={() => void handleCopy('key')}>
-              Copiar chave
+              {x.copyKey}
             </button>
           </div>
 
           <p className={styles.feedback} role="status" aria-live="polite" data-tone={copied === 'failed' ? 'error' : 'ok'}>
-            {copied ? FEEDBACK[copied] : ''}
+            {copied ? x.feedback[copied] : ''}
           </p>
 
           {showCode ? (
@@ -96,33 +95,36 @@ export function PixPage() {
               readOnly
               value={payload}
               rows={4}
-              aria-label="Código Pix copia e cola"
+              aria-label={x.codeAria}
               onFocus={(event) => event.currentTarget.select()}
             />
           ) : (
             <button type="button" className={styles.linkButton} onClick={() => setShowCode(true)}>
-              Ver o código Pix copia e cola
+              {x.showCode}
             </button>
           )}
 
           <div className={styles.howTo}>
-            <h2 className={styles.howToTitle}>Como contribuir</h2>
+            <h2 className={styles.howToTitle}>{x.howTitle}</h2>
             <ol className={styles.steps}>
               <li>
-                <strong>Pelo celular:</strong> toque em “Copiar Pix copia e cola”, abra o app do banco e cole o código
-                na opção Pix copia e cola.
+                <strong>{x.steps.phone.strong}</strong>
+                {x.steps.phone.text}
               </li>
               <li>
-                <strong>Pelo computador:</strong> abra o app do banco no celular e leia o QR Code.
+                <strong>{x.steps.computer.strong}</strong>
+                {x.steps.computer.text}
               </li>
-              <li>Escolha o valor e confira se o nome do titular é {holderName} antes de confirmar.</li>
+              <li>{x.steps.confirm(holderName)}</li>
             </ol>
           </div>
         </div>
       </section>
 
       <p className={styles.note} data-reveal>
-        Obrigado pelo carinho! E no dia, não esqueça de <Link to="/upload">compartilhar suas fotos</Link>.
+        {x.note.before}
+        <Link to="/upload">{x.note.link}</Link>
+        {x.note.after}
       </p>
     </div>
   );

@@ -70,3 +70,21 @@
   margin-inline: 0.06em;
   color: var(--accent);
 }
+
+/* Idioma + navegação: no celular/tablet o idioma fica antes do botão "Menu";
+   no computador, depois dos links */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (min-width: 72rem) {
+  .actions {
+    gap: var(--space-6);
+  }
+
+  .lang {
+    order: 2;
+  }
+}

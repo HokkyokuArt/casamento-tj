@@ -1,4 +1,5 @@
 import { config } from '../../../config';
+import { useI18n } from '../../../i18n';
 import styles from './Welcome.module.css';
 
 function daysUntil(target: Date): number {
@@ -8,61 +9,59 @@ function daysUntil(target: Date): number {
 }
 
 function Countdown() {
+  const { t } = useI18n();
   const days = daysUntil(config.weddingDate);
+  const text = t.welcome.countdown;
 
   if (days > 0) {
     return (
       <>
         <span className={styles.countNumber}>{days}</span>
-        <span className={styles.countLabel}>{days === 1 ? 'dia para o grande dia' : 'dias para o grande dia'}</span>
+        <span className={styles.countLabel}>{text.days(days)}</span>
       </>
     );
   }
   if (days === 0) {
     return (
       <>
-        <span className={styles.countNumber}>Hoje</span>
-        <span className={styles.countLabel}>é o grande dia</span>
+        <span className={styles.countNumber}>{text.today}</span>
+        <span className={styles.countLabel}>{text.todayLabel}</span>
       </>
     );
   }
   return (
     <>
-      <span className={styles.countNumber}>Obrigado</span>
-      <span className={styles.countLabel}>por celebrar conosco</span>
+      <span className={styles.countNumber}>{text.after}</span>
+      <span className={styles.countLabel}>{text.afterLabel}</span>
     </>
   );
 }
 
 export function Welcome() {
+  const { t } = useI18n();
   return (
     <section id="boas-vindas" className={styles.section} aria-labelledby="welcome-title">
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.text}>
             <p className="eyebrow" data-reveal>
-              Boas-vindas
+              {t.welcome.eyebrow}
             </p>
             <h2 id="welcome-title" className={styles.title} data-reveal>
-              Que alegria ter você <em>aqui!</em>
+              {t.welcome.title.before}
+              <em>{t.welcome.title.accent}</em>
             </h2>
             <div className={styles.body} data-reveal>
-              <p>
-                Este site é o nosso cantinho para tudo o que envolve o casamento: a nossa história (improvável, como
-                você vai ver), as informações do grande dia, o Pix para quem quiser nos presentear e, claro, a galeria
-                com as fotos e os vídeos de quem estiver com a gente.
-              </p>
-              <p>
-                Fique à vontade para explorar. E, no dia, não se esqueça: cada registro que você enviar ajuda a contar o
-                próximo capítulo dessa história.
-              </p>
+              {t.welcome.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
             <p className={styles.signature} data-reveal>
-              Com carinho, <span className="names-accent">Tiemi</span> &amp; <span className="names-accent">Jean</span>
+              {t.welcome.signature} <span className="names-accent">Tiemi</span> &amp; <span className="names-accent">Jean</span>
             </p>
           </div>
 
-          <aside className={styles.countdown} aria-label="Contagem regressiva" data-reveal>
+          <aside className={styles.countdown} aria-label={t.welcome.countdownAria} data-reveal>
             <Countdown />
           </aside>
         </div>

@@ -3,10 +3,12 @@ import { EASE_EDITORIAL, gsap, prefersReducedMotion, useGSAP } from '../../../an
 import desenho from '../../../assets/desenho_tj.webp';
 import { config } from '../../../config';
 import { CEREMONY_TIME } from '../../../content/schedule';
+import { useI18n } from '../../../i18n';
 import { formatLongDate, formatRomanDate, formatWeekday } from '../../../utils/format';
 import styles from './Hero.module.css';
 
 export function Hero() {
+  const { t, lang, locale } = useI18n();
   const scope = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -89,7 +91,7 @@ export function Hero() {
     <section ref={scope} className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.topline} data-hero="topline">
-          <span>Casamento</span>
+          <span>{t.hero.topline}</span>
           <span className={styles.roman}>{formatRomanDate(date)}</span>
         </div>
 
@@ -124,12 +126,12 @@ export function Hero() {
                 src={desenho}
                 width={848}
                 height={1084}
-                alt="Ilustração em aquarela de Tiemi e Jean vestidos de noivos: ela sorri com um buquê de flores laranja, e ele beija a testa dela."
+                alt={t.hero.drawingAlt}
                 data-hero="art"
               />
             </div>
             <figcaption className={styles.credit} data-hero="meta">
-              Ilustração feita pela noiva
+              {t.hero.credit}
             </figcaption>
           </figure>
         </div>
@@ -138,12 +140,12 @@ export function Hero() {
           <span className={styles.rule} data-hero="rule" aria-hidden="true" />
           <p className={styles.date} data-hero="meta">
             <span className={styles.weekday}>
-              {formatWeekday(date)} · {CEREMONY_TIME}
+              {formatWeekday(date, locale)} · {CEREMONY_TIME[lang]}
             </span>
-            <time dateTime={date.toISOString().slice(0, 10)}>{formatLongDate(date)}</time>
+            <time dateTime={date.toISOString().slice(0, 10)}>{formatLongDate(date, locale)}</time>
           </p>
           <a href="#boas-vindas" className={styles.scrollCue} data-hero="meta">
-            Boas-vindas
+            {t.hero.scrollCue}
             <span className={styles.scrollLine} aria-hidden="true" />
           </a>
         </div>

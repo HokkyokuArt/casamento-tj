@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useI18n } from '../../i18n';
 import { gsap, prefersReducedMotion } from '../../animations/gsap';
 import { getThumbnailUrl } from '../../services/googleAppsScript';
 import type { Media } from '../../types/media';
@@ -20,6 +21,7 @@ function revealImage(image: HTMLImageElement) {
 }
 
 export function GalleryItem({ media, onOpen }: GalleryItemProps) {
+  const { t } = useI18n();
   // 0 = miniatura principal, 1 = alternativa, 2 = sem imagem (placeholder)
   const [sourceIndex, setSourceIndex] = useState(0);
   const sources = [media.thumbnailUrl, media.fallbackThumbnailUrl].filter(Boolean);
@@ -34,7 +36,7 @@ export function GalleryItem({ media, onOpen }: GalleryItemProps) {
         type="button"
         className={styles.tile}
         onClick={onOpen}
-        aria-label={`${isVideo ? 'Assistir vídeo' : 'Ampliar foto'} enviado por ${media.authorName}`}
+        aria-label={t.gallery.item.open(isVideo, media.authorName)}
       >
         <span className={styles.frame}>
           {source ? (
@@ -56,7 +58,7 @@ export function GalleryItem({ media, onOpen }: GalleryItemProps) {
               onError={() => setSourceIndex((index) => index + 1)}
             />
           ) : (
-            <span className={styles.placeholder}>{isVideo ? 'Vídeo em processamento' : 'Prévia indisponível'}</span>
+            <span className={styles.placeholder}>{isVideo ? t.gallery.item.processing : t.gallery.item.noPreview}</span>
           )}
 
           {isVideo && (
@@ -64,13 +66,16 @@ export function GalleryItem({ media, onOpen }: GalleryItemProps) {
               <svg viewBox="0 0 12 12" aria-hidden="true">
                 <path d="M3 1.8v8.4L10 6z" fill="currentColor" />
               </svg>
-              {media.durationMs ? formatDuration(media.durationMs) : 'Vídeo'}
+              {media.durationMs ? formatDuration(media.durationMs) : t.gallery.item.video}
             </span>
           )}
         </span>
 
         <span className={styles.caption}>
-          <span className={styles.author}>{media.authorName}</span>
+          <span className={styles.author}>
+            <span className={styles.by}>{t.gallery.item.by}</span>
+            {media.authorName}
+          </span>
         </span>
       </button>
     </li>

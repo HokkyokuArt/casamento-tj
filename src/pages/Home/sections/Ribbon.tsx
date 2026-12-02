@@ -1,4 +1,5 @@
 import { config } from '../../../config';
+import { useI18n } from '../../../i18n';
 import { formatLongDate } from '../../../utils/format';
 import styles from './Ribbon.module.css';
 
@@ -8,13 +9,8 @@ import styles from './Ribbon.module.css';
  * Com "reduzir movimento", fica parada.
  */
 export function Ribbon() {
-  const phrases = [
-    'Tiemi & Jean',
-    formatLongDate(config.weddingDate),
-    'uma história improvável',
-    'do macarrão ao hashi',
-    'compartilhe seus registros',
-  ];
+  const { t, locale } = useI18n();
+  const phrases = ['Tiemi & Jean', formatLongDate(config.weddingDate, locale), ...t.ribbon];
   // Duas cópias idênticas lado a lado: a animação desloca 50% e recomeça sem emenda
   const sequence = [...phrases, ...phrases];
 

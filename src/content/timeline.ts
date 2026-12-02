@@ -12,6 +12,8 @@
  *     ],
  *   },
  *
+ * Itálico: escreva o trecho entre asteriscos, ex.: "um *Le Petit Prince* da fonte".
+ *
  * As fotos ficam em src/assets/timeline/ (veja o LEIA-ME.md dessa pasta).
  * Uma foto aparece inteira, na proporção original; duas ou mais aparecem em grade.
  * Tocar na foto amplia.
@@ -238,7 +240,7 @@ export const TIMELINE: TimelineEntry[] = [
   {
     when: "11 de setembro de 2026",
     title: "Não é uma coincidência a data…",
-    text: "Mas, depois de alguns perrengues de avião e um Le Petit Prince da fonte, juntos novamente, só que agora comendo de hashi. Ou tentando, pelo menos.",
+    text: "Mas, depois de alguns perrengues de avião e um *Le Petit Prince* da fonte, juntos novamente, só que agora comendo de hashi. Ou tentando, pelo menos.",
     photos: [{ file: "wellcome_japan.jpg", caption: "JAPAAAAAN" }],
   },
 

@@ -9,13 +9,15 @@ import { UploadResult } from '../../components/Upload/UploadResult';
 import { config } from '../../config';
 import { useUploadQueue } from '../../hooks/useUploadQueue';
 import { useWakeLock } from '../../hooks/useWakeLock';
+import { useI18n } from '../../i18n';
+import type { Dictionary } from '../../i18n/pt';
 import { fetchServerHealth, getErrorMessage, isAbortError, isAppsScriptConfigured } from '../../services/googleAppsScript';
 import styles from './UploadPage.module.css';
 
 type ServerState =
   | { kind: 'checking' }
   | { kind: 'ok' }
-  | { kind: 'blocked'; message: string } // envio impossível (não configurado / desativado)
+  | { kind: 'blocked'; reason: 'notConfigured' | 'maintenance' | 'closed' } // envio impossível
   | { kind: 'unreachable'; message: string }; // falha de rede: ainda deixamos tentar
 
 const NAME_MIN = 2;
@@ -25,15 +27,17 @@ function normalizeName(value: string) {
   return value.replace(/\s+/g, ' ').trim();
 }
 
-function validateName(value: string): string | null {
+function validateName(value: string, errors: Dictionary['upload']['nameErrors']): string | null {
   const name = normalizeName(value);
-  if (name.length < NAME_MIN) return 'Informe seu nome para que os noivos saibam quem enviou.';
-  if (name.length > NAME_MAX) return `Use no máximo ${NAME_MAX} caracteres.`;
-  if (!/\p{L}/u.test(name)) return 'O nome precisa conter letras.';
+  if (name.length < NAME_MIN) return errors.empty;
+  if (name.length > NAME_MAX) return errors.tooLong(NAME_MAX);
+  if (!/\p{L}/u.test(name)) return errors.noLetters;
   return null;
 }
 
 export function UploadPage() {
+  const { t } = useI18n();
+  const u = t.upload;
   const scope = useRef<HTMLDivElement>(null);
   usePageAnimations(scope);
 
@@ -44,11 +48,7 @@ export function UploadPage() {
   const [server, setServer] = useState<ServerState>(() =>
     isAppsScriptConfigured()
       ? { kind: 'checking' }
-      : {
-          kind: 'blocked',
-          message:
-            'O envio ainda não está disponível: o site não foi conectado ao Google Apps Script (VITE_GOOGLE_APPS_SCRIPT_URL).',
-        },
+      : { kind: 'blocked', reason: 'notConfigured' },
   );
 
   const uploading = phase === 'uploading';
@@ -61,9 +61,9 @@ export function UploadPage() {
     fetchServerHealth(controller.signal)
       .then((health) => {
         if (!health.folderConfigured || !health.folderAccessible) {
-          setServer({ kind: 'blocked', message: 'O envio está em manutenção. Tente novamente mais tarde.' });
+          setServer({ kind: 'blocked', reason: 'maintenance' });
         } else if (!health.uploadsEnabled) {
-          setServer({ kind: 'blocked', message: 'Os envios de fotos estão encerrados no momento. Obrigado!' });
+          setServer({ kind: 'blocked', reason: 'closed' });
         } else {
           setServer({ kind: 'ok' });
         }
@@ -84,7 +84,7 @@ export function UploadPage() {
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, [uploading]);
 
-  const nameError = validateName(name);
+  const nameError = validateName(name, u.nameErrors);
   const pendingCount = items.filter((item) => item.status === 'ready' || item.status === 'error').length;
   const sentCount = items.filter((item) => item.status === 'done').length;
   const failedCount = items.filter((item) => item.status === 'error').length;
@@ -95,17 +95,30 @@ export function UploadPage() {
     const skipped = addFiles(files);
     setLimitNotice(
       skipped > 0
-        ? `Você pode enviar até ${config.maxFilesPerUpload} arquivos por vez. ${skipped} ${
-            skipped === 1 ? 'arquivo ficou' : 'arquivos ficaram'
-          } de fora — envie em seguida.`
+        ? u.limitNotice(config.maxFilesPerUpload, skipped)
         : null,
     );
   };
+
+  // Aviso bem-humorado aos QAs: aparece na primeira tentativa de envio da visita
+  const qaDialogRef = useRef<HTMLDialogElement>(null);
+  const [qaAcknowledged, setQaAcknowledged] = useState(false);
+  const [qaPromised, setQaPromised] = useState(false);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
     if (nameError || pendingCount === 0 || blocked || uploading) return;
+    if (!qaAcknowledged) {
+      qaDialogRef.current?.showModal();
+      return;
+    }
+    void start(normalizeName(name));
+  };
+
+  const confirmQaNotice = () => {
+    setQaAcknowledged(true);
+    qaDialogRef.current?.close();
     void start(normalizeName(name));
   };
 
@@ -116,27 +129,28 @@ export function UploadPage() {
 
   return (
     <div ref={scope} className={`container ${styles.page}`}>
-      <title>Enviar fotos · Tiemi & Jean</title>
+      <title>{t.meta.pageTitle(u.title)}</title>
 
       <PageHeading
         index="05"
-        eyebrow="Envie suas fotos"
+        eyebrow={u.eyebrow}
         title={
           <>
-            Compartilhe o seu <em>olhar</em>
+            {u.heading.before}
+            <em>{u.heading.accent}</em>
           </>
         }
-        lead="Cada foto e vídeo ajuda a contar a história do nosso dia. Não precisa de cadastro, só do seu nome."
+        lead={u.lead}
       />
 
       {server.kind === 'blocked' && (
         <p className={styles.banner} role="alert">
-          {server.message}
+          {u[server.reason]}
         </p>
       )}
       {server.kind === 'unreachable' && (
         <p className={`${styles.banner} ${styles.bannerSoft}`}>
-          Não conseguimos confirmar a conexão com o servidor ({server.message}). Você ainda pode tentar enviar.
+          {u.unreachable(server.message)}
         </p>
       )}
 
@@ -157,10 +171,10 @@ export function UploadPage() {
         {/* 1 — Nome */}
         <fieldset className={styles.step} disabled={uploading} hidden={phase === 'finished'}>
           <legend className={styles.stepLegend}>
-            <span className={styles.stepNumber}>I</span> Seu nome
+            <span className={styles.stepNumber}>I</span> {u.nameLegend}
           </legend>
           <label htmlFor="author-name" className="visually-hidden">
-            Seu nome
+            {u.nameLegend}
           </label>
           <input
             id="author-name"
@@ -170,7 +184,7 @@ export function UploadPage() {
             autoCapitalize="words"
             enterKeyHint="next"
             maxLength={NAME_MAX + 10}
-            placeholder="Como você quer aparecer na galeria"
+            placeholder={u.namePlaceholder}
             value={name}
             onChange={(event) => setName(event.target.value)}
             onBlur={() => setName((value) => normalizeName(value))}
@@ -178,21 +192,21 @@ export function UploadPage() {
             aria-describedby="author-name-help"
           />
           <p id="author-name-help" className={submitted && nameError ? styles.fieldError : styles.fieldHelp}>
-            {submitted && nameError ? nameError : 'Seu nome aparecerá junto das fotos e vídeos na galeria.'}
+            {submitted && nameError ? nameError : u.nameHelp}
           </p>
         </fieldset>
 
         {/* 2 — Arquivos */}
         <fieldset className={styles.step} disabled={uploading} hidden={phase === 'finished'}>
           <legend className={styles.stepLegend}>
-            <span className={styles.stepNumber}>II</span> Fotos e vídeos
+            <span className={styles.stepNumber}>II</span> {u.filesLegend}
           </legend>
           {phase === 'selecting' && (
             <FilePicker onFiles={handleFiles} disabled={blocked} hasFiles={items.length > 0} />
           )}
           {limitNotice && <p className={styles.fieldError}>{limitNotice}</p>}
           {submitted && pendingCount === 0 && phase === 'selecting' && (
-            <p className={styles.fieldError}>Escolha pelo menos uma foto ou vídeo.</p>
+            <p className={styles.fieldError}>{u.noFiles}</p>
           )}
         </fieldset>
 
@@ -201,7 +215,7 @@ export function UploadPage() {
           <div className={styles.step}>
             <p className={styles.stepLegend}>
               <span className={styles.stepNumber}>III</span>
-              {phase === 'selecting' ? 'Revise e envie' : 'Arquivos'}
+              {phase === 'selecting' ? u.reviewLegend : u.filesHeading}
             </p>
 
             {uploading && <UploadProgress items={items} onCancel={cancel} />}
@@ -219,16 +233,13 @@ export function UploadPage() {
         {phase === 'selecting' && (
           <div className={styles.submitArea}>
             <p className={styles.privacy}>
-              <strong>Visível para todos os convidados.</strong> Tudo o que você enviar aparecerá na{' '}
-              <Link to="/galeria">galeria pública</Link> do casamento, junto com o seu nome, para qualquer pessoa
-              com o link do site.
+              <strong>{u.privacy.strong}</strong>
+              {u.privacy.before}
+              <Link to="/galeria">{u.privacy.link}</Link>
+              {u.privacy.after}
             </p>
             <button type="submit" className="button" disabled={blocked || server.kind === 'checking'}>
-              {server.kind === 'checking'
-                ? 'Conectando…'
-                : pendingCount > 0
-                  ? `Enviar ${pendingCount} ${pendingCount === 1 ? 'arquivo' : 'arquivos'}`
-                  : 'Enviar'}
+              {server.kind === 'checking' ? u.connecting : u.send(pendingCount)}
               <span className="arrow" aria-hidden="true">
                 →
               </span>
@@ -236,6 +247,44 @@ export function UploadPage() {
           </div>
         )}
       </form>
+
+      <dialog
+        ref={qaDialogRef}
+        className={styles.qaDialog}
+        aria-labelledby="qa-title"
+        onClick={(event) => {
+          // clique no fundo escurecido fecha (equivale a "Voltar")
+          if (event.target === event.currentTarget) qaDialogRef.current?.close();
+        }}
+      >
+        <div className={styles.qaCard}>
+          <p className={`eyebrow ${styles.qaEyebrow}`}>{u.qaNotice.eyebrow}</p>
+          <h2 id="qa-title" className={styles.qaTitle}>
+            {u.qaNotice.title.before}
+            <em>{u.qaNotice.title.accent}</em>
+          </h2>
+          <div className={styles.qaBody}>
+            {u.qaNotice.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <label className={styles.qaPromise}>
+            <input type="checkbox" checked={qaPromised} onChange={(event) => setQaPromised(event.target.checked)} />
+            <span>{u.qaNotice.promise}</span>
+          </label>
+          <div className={styles.qaActions}>
+            <button type="button" className={styles.qaBack} onClick={() => qaDialogRef.current?.close()}>
+              {u.qaNotice.back}
+            </button>
+            <button type="button" className="button" onClick={confirmQaNotice} disabled={!qaPromised}>
+              {u.qaNotice.send}
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

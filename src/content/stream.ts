@@ -14,8 +14,16 @@ export const STREAM = {
   passcode: '',
 };
 
+import type { Lang } from '../i18n';
+
 /** Horário de início, exibido no fuso de Brasília e no do Japão (Brasília + 12h). */
-export const STREAM_TIMES = [
-  { label: 'Horário de Brasília', time: '10h' },
-  { label: 'Horário do Japão', time: '22h' },
-];
+export const STREAM_TIMES: Record<Lang, { label: string; time: string }[]> = {
+  pt: [
+    { label: 'Horário de Brasília', time: '10h' },
+    { label: 'Horário do Japão', time: '22h' },
+  ],
+  ja: [
+    { label: '日本時間', time: '22:00' },
+    { label: 'ブラジル時間', time: '10:00' },
+  ],
+};

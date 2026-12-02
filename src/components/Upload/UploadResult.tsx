@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useI18n } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { EASE_EDITORIAL, gsap, prefersReducedMotion, useGSAP } from '../../animations/gsap';
 import styles from './Upload.module.css';
@@ -20,6 +21,8 @@ export function UploadResult({
   onRetry,
   onReset,
 }: UploadResultProps) {
+  const { t } = useI18n();
+  const r = t.upload.result;
   const scope = useRef<HTMLDivElement>(null);
   const firstName = authorName.split(' ')[0];
   const allSent = failedCount === 0;
@@ -57,43 +60,38 @@ export function UploadResult({
       <h2 className={styles.resultTitle} data-result-item>
         {allSent ? (
           <>
-            Obrigado, <em>{firstName}</em>!
+            {r.thanks.before}
+            <em>{firstName}</em>
+            {r.thanks.after}
           </>
         ) : (
-          'Alguns arquivos não foram enviados'
+          r.partial
         )}
       </h2>
 
       <p className={styles.resultText} data-result-item>
-        {sentCount > 0 &&
-          `${sentCount} ${sentCount === 1 ? 'arquivo enviado' : 'arquivos enviados'} com sucesso. `}
-        {removedCount > 0 &&
-          `${removedCount} ${removedCount === 1 ? 'arquivo removido' : 'arquivos removidos'} da galeria. `}
-        {!allSent
-          ? `${failedCount} ${failedCount === 1 ? 'arquivo falhou' : 'arquivos falharam'}. Veja os detalhes abaixo e tente novamente.`
-          : sentCount > 0
-            ? 'Seus registros já fazem parte da nossa galeria. Vídeos podem levar alguns minutos para ficar disponíveis.'
-            : ''}
+        {sentCount > 0 && r.sent(sentCount)}
+        {removedCount > 0 && r.removed(removedCount)}
+        {!allSent ? r.failed(failedCount) : sentCount > 0 ? r.success : ''}
       </p>
 
       {sentCount > 0 && (
         <p className={styles.resultHint} data-result-item>
-          Enviou algo sem querer? Use “Remover” na lista abaixo ou ao abrir a foto na galeria. Funciona neste
-          aparelho, no mesmo navegador, mesmo depois de fechar o site.
+          {r.hint}
         </p>
       )}
 
       <div className={styles.resultActions} data-result-item>
         {!allSent && (
           <button type="button" className="button" onClick={onRetry}>
-            Tentar novamente
+            {t.common.retry}
           </button>
         )}
         <Link to="/galeria" className={allSent ? 'button' : 'button button--ghost'}>
-          Ver a galeria <span className="arrow" aria-hidden="true">→</span>
+          {r.seeGallery} <span className="arrow" aria-hidden="true">→</span>
         </Link>
         <button type="button" className="button button--ghost" onClick={onReset}>
-          Enviar mais
+          {r.sendMore}
         </button>
       </div>
     </div>

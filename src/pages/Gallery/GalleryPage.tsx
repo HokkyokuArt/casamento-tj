@@ -5,9 +5,12 @@ import { GalleryGrid, GallerySkeleton } from '../../components/Gallery/GalleryGr
 import { MediaViewer } from '../../components/MediaViewer/MediaViewer';
 import { PageHeading } from '../../components/PageHeading/PageHeading';
 import { useGallery } from '../../hooks/useGallery';
+import { useI18n } from '../../i18n';
 import styles from './GalleryPage.module.css';
 
 export function GalleryPage() {
+  const { t } = useI18n();
+  const g = t.gallery;
   const scope = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const { items, status, error, hasMore, loadingMore, loadMoreError, loadMore, removeItem, reload } = useGallery();
@@ -31,22 +34,23 @@ export function GalleryPage() {
 
   return (
     <div ref={scope} className="container">
-      <title>Galeria · Tiemi & Jean</title>
+      <title>{t.meta.pageTitle(g.title)}</title>
 
       <PageHeading
         index="04"
-        eyebrow="Galeria"
+        eyebrow={g.eyebrow}
         title={
           <>
-            Momentos <em>compartilhados</em>
+            {g.heading.before}
+            <em>{g.heading.accent}</em>
           </>
         }
-        lead="Fotos e vídeos do nosso casamento, registrados por quem esteve com a gente. Toque em uma imagem para ampliar."
+        lead={g.lead}
       />
 
       <div className={styles.toolbar} data-animate="fade">
         <Link to="/upload" className="button">
-          Enviar fotos <span className="arrow" aria-hidden="true">→</span>
+          {g.sendPhotos} <span className="arrow" aria-hidden="true">→</span>
         </Link>
         <button
           type="button"
@@ -54,19 +58,19 @@ export function GalleryPage() {
           onClick={() => void reload()}
           disabled={status === 'loading'}
         >
-          Atualizar
+          {g.refresh}
         </button>
       </div>
 
-      <section aria-label="Fotos e vídeos" aria-busy={status === 'loading'}>
+      <section aria-label={g.sectionAria} aria-busy={status === 'loading'}>
         {status === 'loading' && <GallerySkeleton />}
 
         {status === 'error' && (
           <div className={styles.state} role="alert">
-            <p className={styles.stateTitle}>Não foi possível carregar a galeria.</p>
+            <p className={styles.stateTitle}>{g.loadError}</p>
             <p className={styles.stateText}>{error}</p>
             <button type="button" className="button button--ghost" onClick={() => void reload()}>
-              Tentar novamente
+              {t.common.retry}
             </button>
           </div>
         )}
@@ -74,10 +78,10 @@ export function GalleryPage() {
         {status === 'ready' && items.length === 0 && (
           <div className={styles.state}>
             <span className={styles.emptyFrame} aria-hidden="true" />
-            <p className={styles.stateTitle}>A galeria ainda está em branco.</p>
-            <p className={styles.stateText}>Que tal ser a primeira pessoa a compartilhar um momento?</p>
+            <p className={styles.stateTitle}>{g.emptyTitle}</p>
+            <p className={styles.stateText}>{g.emptyText}</p>
             <Link to="/upload" className="button">
-              Enviar a primeira foto <span className="arrow" aria-hidden="true">→</span>
+              {g.emptyButton} <span className="arrow" aria-hidden="true">→</span>
             </Link>
           </div>
         )}
@@ -87,21 +91,21 @@ export function GalleryPage() {
             <GalleryGrid items={items} onOpen={setViewerIndex} />
 
             <div ref={sentinelRef} className={styles.more}>
-              {loadingMore && <p className={styles.moreText}>Carregando mais momentos…</p>}
+              {loadingMore && <p className={styles.moreText}>{g.loadingMore}</p>}
               {loadMoreError && (
                 <>
                   <p className={styles.moreText}>{loadMoreError}</p>
                   <button type="button" className="button button--ghost" onClick={() => void loadMore()}>
-                    Tentar novamente
+                    {t.common.retry}
                   </button>
                 </>
               )}
               {hasMore && !loadingMore && !loadMoreError && (
                 <button type="button" className="button button--ghost" onClick={() => void loadMore()}>
-                  Carregar mais
+                  {g.loadMore}
                 </button>
               )}
-              {!hasMore && <p className={styles.moreText}>Você chegou ao fim — por enquanto.</p>}
+              {!hasMore && <p className={styles.moreText}>{g.end}</p>}
             </div>
           </>
         )}

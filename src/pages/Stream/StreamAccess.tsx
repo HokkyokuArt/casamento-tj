@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STREAM, STREAM_TIMES } from '../../content/stream';
+import { useI18n } from '../../i18n';
 import { copyText } from '../../utils/clipboard';
 import styles from './StreamAccess.module.css';
 
@@ -10,6 +11,7 @@ import styles from './StreamAccess.module.css';
 export function StreamAccess() {
   const ready = Boolean(STREAM.url);
   const [copied, setCopied] = useState<string | null>(null);
+  const { t, lang } = useI18n();
 
   // O ✓ de "copiado" volta a ser o ícone de copiar depois de alguns segundos
   useEffect(() => {
@@ -23,24 +25,24 @@ export function StreamAccess() {
   }
 
   const details = [
-    ...STREAM_TIMES.map((item) => ({ label: item.label, value: item.time, copyable: false })),
-    { label: 'ID da reunião', value: STREAM.meetingId, copyable: true },
-    { label: 'Senha', value: STREAM.passcode, copyable: true },
+    ...STREAM_TIMES[lang].map((item) => ({ label: item.label, value: item.time, copyable: false })),
+    { label: t.stream.meetingId, value: STREAM.meetingId, copyable: true },
+    { label: t.stream.passcode, value: STREAM.passcode, copyable: true },
   ];
 
   return (
-    <section className={styles.section} aria-label="Acesso à transmissão">
+    <section className={styles.section} aria-label={t.stream.accessAria}>
       <div className="container">
         <div className={styles.access} data-reveal>
           {ready ? (
             <a className="button" href={STREAM.url} target="_blank" rel="noopener noreferrer">
-              Entrar na transmissão{' '}
+              {t.stream.join}{' '}
               <span className="arrow" aria-hidden="true">
                 →
               </span>
             </a>
           ) : (
-            <p className={styles.pending}>O link, o ID e a senha da reunião serão publicados aqui perto do dia.</p>
+            <p className={styles.pending}>{t.stream.pending}</p>
           )}
         </div>
 
@@ -55,14 +57,14 @@ export function StreamAccess() {
                     className={styles.copy}
                     data-copied={copied === item.label || undefined}
                     onClick={() => void handleCopy(item.label, item.value)}
-                    aria-label={copied === item.label ? `${item.label} copiado` : `Copiar ${item.label.toLowerCase()}`}
-                    title={copied === item.label ? 'Copiado!' : 'Copiar'}
+                    aria-label={copied === item.label ? t.stream.copied(item.label) : t.stream.copy(item.label)}
+                    title={copied === item.label ? t.stream.copiedTitle : t.stream.copyTitle}
                   >
                     {copied === item.label ? <CheckIcon /> : <CopyIcon />}
                   </button>
                 ) : null}
               </dt>
-              <dd className={item.value ? undefined : styles.soon}>{item.value || 'em breve'}</dd>
+              <dd className={item.value ? undefined : styles.soon}>{item.value || t.stream.soon}</dd>
             </div>
           ))}
         </dl>

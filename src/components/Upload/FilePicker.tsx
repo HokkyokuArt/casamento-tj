@@ -1,6 +1,7 @@
 import { useRef, useState, type DragEvent } from 'react';
+import { useI18n } from '../../i18n';
 import { config } from '../../config';
-import { ACCEPTED_FORMATS_LABEL, FILE_INPUT_ACCEPT } from '../../utils/files';
+import { FILE_INPUT_ACCEPT } from '../../utils/files';
 import { formatBytes } from '../../utils/format';
 import styles from './Upload.module.css';
 
@@ -11,6 +12,7 @@ interface FilePickerProps {
 }
 
 export function FilePicker({ onFiles, disabled, hasFiles }: FilePickerProps) {
+  const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -49,11 +51,11 @@ export function FilePicker({ onFiles, disabled, hasFiles }: FilePickerProps) {
         <span className={styles.pickerIcon} aria-hidden="true">
           +
         </span>
-        <span className={styles.pickerTitle}>{hasFiles ? 'Adicionar mais' : 'Escolher fotos e vídeos'}</span>
+        <span className={styles.pickerTitle}>{hasFiles ? t.upload.picker.addMore : t.upload.picker.choose}</span>
         <span className={styles.pickerHint}>
-          Até {config.maxFilesPerUpload} arquivos por envio · até {formatBytes(config.maxFileSizeBytes)} cada
+          {t.upload.picker.hint(config.maxFilesPerUpload, formatBytes(config.maxFileSizeBytes))}
           <br />
-          {ACCEPTED_FORMATS_LABEL}
+          {t.upload.formats}
         </span>
       </label>
     </div>

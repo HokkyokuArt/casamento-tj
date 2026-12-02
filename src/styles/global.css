@@ -209,3 +209,22 @@ p {
 .skip-link:focus-visible {
   transform: none;
 }
+
+/* ── Japonês ──────────────────────────────────────────────────
+ * Letras latinas continuam em Cormorant/Inter; os caracteres japoneses usam
+ * Shippori Mincho (títulos) e Noto Sans JP (texto), carregadas só quando aparecem.
+ * O japonês não tem itálico: font-synthesis: none evita o itálico "falso" (inclinado)
+ * nos destaques, enquanto as palavras latinas mantêm o itálico de verdade.
+ */
+html[lang='ja'] {
+  --font-display: 'Cormorant Garamond', 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-body: 'Inter', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --tracking-caps: 0.12em;
+  font-synthesis: none;
+}
+
+html[lang='ja'] body {
+  /* quebra de linha por expressão (não no meio de palavras), quando o navegador suporta */
+  word-break: auto-phrase;
+  line-break: strict;
+}

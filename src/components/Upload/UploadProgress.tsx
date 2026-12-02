@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useI18n } from '../../i18n';
 import { gsap, prefersReducedMotion, useGSAP } from '../../animations/gsap';
 import type { UploadItem } from '../../hooks/useUploadQueue';
 import styles from './Upload.module.css';
@@ -10,6 +11,7 @@ interface UploadProgressProps {
 
 /** Progresso geral do envio (em bytes confirmados pelo Drive). */
 export function UploadProgress({ items, onCancel }: UploadProgressProps) {
+  const { t } = useI18n();
   const barRef = useRef<HTMLSpanElement>(null);
 
   const queued = items.filter((item) => item.status !== 'invalid');
@@ -37,7 +39,7 @@ export function UploadProgress({ items, onCancel }: UploadProgressProps) {
     <div className={styles.progress} role="status" aria-live="polite">
       <div className={styles.progressHeader}>
         <p className={styles.progressTitle}>
-          Enviando {currentIndex} de {queued.length}
+          {t.upload.progress.sending(currentIndex, queued.length)}
         </p>
         <p className={styles.progressPercent}>{Math.round(progress * 100)}%</p>
       </div>
@@ -46,11 +48,11 @@ export function UploadProgress({ items, onCancel }: UploadProgressProps) {
       </span>
       <p className={styles.progressHint}>
         {reconnecting
-          ? 'A conexão oscilou. Estamos retomando de onde parou — não feche esta página.'
-          : 'Mantenha esta página aberta até o fim do envio.'}
+          ? t.upload.progress.reconnecting
+          : t.upload.progress.keepOpen}
       </p>
       <button type="button" className={styles.cancel} onClick={onCancel}>
-        Cancelar envio
+        {t.upload.progress.cancel}
       </button>
     </div>
   );

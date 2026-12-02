@@ -7,6 +7,7 @@ import {
   formatPhone,
   whatsappUrl,
 } from '../../../content/guests';
+import { useI18n } from '../../../i18n';
 import styles from './Guests.module.css';
 
 /**
@@ -15,63 +16,71 @@ import styles from './Guests.module.css';
  * com número, título grande e o conteúdo numa coluna larga.
  */
 export function Guests() {
+  const { t, lang } = useI18n();
+  const text = t.day.guests;
   return (
     <section id="convidados" className={styles.section} aria-labelledby="guests-title">
       <div className="container">
         <div className={styles.header}>
           <p className="eyebrow" data-reveal>
-            Para os convidados
+            {text.eyebrow}
           </p>
           <h2 id="guests-title" className={styles.title} data-reveal>
-            Apenas alguns <em>detalhes…</em>
+            {text.heading.before}
+            <em>{text.heading.accent}</em>
           </h2>
         </div>
 
         <ol className={styles.rows}>
           <li className={styles.row} data-reveal>
-            <h3 className={styles.rowTitle}>Traje</h3>
+            <h3 className={styles.rowTitle}>{text.dress}</h3>
             <div className={styles.content}>
               <p>
-                <strong>{DRESS_CODE.title}.</strong> {DRESS_CODE.note}
+                <strong>
+                  {DRESS_CODE[lang].title}
+                  {t.common.period}
+                </strong>{' '}
+                {DRESS_CODE[lang].note}
               </p>
             </div>
           </li>
 
           <li className={styles.row} data-reveal>
-            <h3 className={styles.rowTitle}>Durante a cerimônia</h3>
+            <h3 className={styles.rowTitle}>{text.ceremony}</h3>
             <ul className={`${styles.content} ${styles.list}`}>
-              {CEREMONY_REQUESTS.map((request) => (
+              {CEREMONY_REQUESTS[lang].map((request) => (
                 <li key={request}>{request}</li>
               ))}
             </ul>
           </li>
 
           <li className={styles.row} data-reveal>
-            <h3 className={styles.rowTitle}>Presente</h3>
+            <h3 className={styles.rowTitle}>{text.gift}</h3>
             <div className={styles.content}>
               <p>
-                <strong>{GIFT_MESSAGE.lead}</strong> {GIFT_MESSAGE.text}{' '}
+                <strong>{GIFT_MESSAGE[lang].lead}</strong> {GIFT_MESSAGE[lang].text}{' '}
                 <Link to="/pix" className={styles.link}>
-                  Ver o Pix
+                  {text.giftLink}
                 </Link>
               </p>
             </div>
           </li>
 
           <li className={styles.row} data-reveal>
-            <h3 className={styles.rowTitle}>Dúvidas</h3>
+            <h3 className={styles.rowTitle}>{text.questions}</h3>
             <div className={styles.content}>
-              <p>Fale com a gente pelo WhatsApp:</p>
+              <p>{text.questionsText}</p>
               <ul className={styles.list}>
                 {CONTACTS.map((contact) => (
                   <li key={contact.name}>
-                    {contact.name}:{' '}
+                    {contact.name}
+                    {t.common.colon}
                     <a
                       href={whatsappUrl(contact.phone)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.link}
-                      aria-label={`Conversar com ${contact.name} pelo WhatsApp: ${formatPhone(contact.phone)}`}
+                      aria-label={text.whatsappAria(contact.name, formatPhone(contact.phone))}
                     >
                       {formatPhone(contact.phone)}
                     </a>

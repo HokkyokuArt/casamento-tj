@@ -110,3 +110,14 @@
     justify-self: start;
   }
 }
+
+/* Japonês: sem capitular (a primeira letra enorme e isolada não funciona com kana/kanji) */
+:global(html[lang='ja']) .body p:first-child::first-letter {
+  float: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useI18n } from '../../i18n';
 import styles from './ConfirmButton.module.css';
 
 interface ConfirmButtonProps {
@@ -25,6 +26,7 @@ export function ConfirmButton({
   tone = 'light',
   ariaLabel,
 }: ConfirmButtonProps) {
+  const { t } = useI18n();
   const [confirming, setConfirming] = useState(false);
 
   // Volta ao estado inicial se a pessoa não confirmar
@@ -58,7 +60,7 @@ export function ConfirmButton({
       </button>
       {confirming && (
         <button type="button" className={styles.cancel} onClick={() => setConfirming(false)}>
-          Cancelar
+          {t.common.cancel}
         </button>
       )}
     </span>

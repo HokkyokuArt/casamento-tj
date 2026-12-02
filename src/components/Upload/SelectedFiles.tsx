@@ -1,4 +1,5 @@
 import type { UploadItem } from '../../hooks/useUploadQueue';
+import { useI18n } from '../../i18n';
 import { ConfirmButton } from '../ConfirmButton/ConfirmButton';
 import { formatBytes } from '../../utils/format';
 import styles from './Upload.module.css';
@@ -12,14 +13,6 @@ interface SelectedFilesProps {
   onRemoveUploaded: (id: string) => void;
 }
 
-const STATUS_LABEL: Record<UploadItem['status'], string> = {
-  ready: 'Pronto para enviar',
-  invalid: 'Não será enviado',
-  uploading: 'Enviando',
-  done: 'Enviado',
-  error: 'Falhou',
-  removed: 'Removido da galeria',
-};
 
 export function SelectedFiles({
   items,
@@ -28,10 +21,12 @@ export function SelectedFiles({
   canRemoveUploaded,
   onRemoveUploaded,
 }: SelectedFilesProps) {
+  const { t } = useI18n();
+  const u = t.upload;
   if (!items.length) return null;
 
   return (
-    <ul className={styles.files} aria-label="Arquivos selecionados">
+    <ul className={styles.files} aria-label={u.filesAria}>
       {items.map((item) => {
         const percent = Math.round((item.uploadedBytes / item.file.size) * 100);
         return (
@@ -43,10 +38,10 @@ export function SelectedFiles({
               )}
               {!item.previewUrl && (
                 <span className={styles.previewFallback}>
-                  {item.file.name.split('.').pop()?.toUpperCase() || 'ARQ'}
+                  {item.file.name.split('.').pop()?.toUpperCase() || u.fileFallback}
                 </span>
               )}
-              {item.kind === 'VIDEO' && <span className={styles.previewKind}>Vídeo</span>}
+              {item.kind === 'VIDEO' && <span className={styles.previewKind}>{u.video}</span>}
 
               {item.status === 'uploading' && (
                 <span className={styles.previewOverlay}>
@@ -67,9 +62,9 @@ export function SelectedFiles({
                 {item.file.name}
               </p>
               <p className={styles.fileMeta}>
-                {formatBytes(item.file.size)} · <span className={styles.fileStatus}>{STATUS_LABEL[item.status]}</span>
+                {formatBytes(item.file.size)} · <span className={styles.fileStatus}>{u.status[item.status]}</span>
               </p>
-              {item.reconnecting && <p className={styles.fileWarning}>Conexão instável, retomando…</p>}
+              {item.reconnecting && <p className={styles.fileWarning}>{u.reconnecting}</p>}
               {item.error && <p className={styles.fileError}>{item.error}</p>}
               {item.status === 'uploading' && (
                 <span className={styles.fileBar} aria-hidden="true">
@@ -79,12 +74,12 @@ export function SelectedFiles({
               {canRemoveUploaded && item.status === 'done' && item.mediaId && (
                 <div className={styles.fileActions}>
                   <ConfirmButton
-                    label="Remover"
-                    confirmLabel="Confirmar remoção"
-                    busyLabel="Removendo…"
+                    label={t.common.remove}
+                    confirmLabel={u.confirmRemove}
+                    busyLabel={t.common.removing}
                     busy={item.removing}
                     onConfirm={() => onRemoveUploaded(item.id)}
-                    ariaLabel={`Remover ${item.file.name} da galeria`}
+                    ariaLabel={u.removeFromGallery(item.file.name)}
                   />
                 </div>
               )}
@@ -95,7 +90,7 @@ export function SelectedFiles({
                 type="button"
                 className={styles.remove}
                 onClick={() => onRemove(item.id)}
-                aria-label={`Remover ${item.file.name}`}
+                aria-label={u.removeFile(item.file.name)}
               >
                 <span aria-hidden="true">×</span>
               </button>

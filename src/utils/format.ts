@@ -12,21 +12,21 @@ export function formatDuration(ms: number): string {
   return `${minutes}:${seconds}`;
 }
 
-/** "19 de dezembro de 2026" */
-export function formatLongDate(date: Date): string {
-  return new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+/** "19 de dezembro de 2026" / "2026年12月19日" */
+export function formatLongDate(date: Date, locale = 'pt-BR'): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 
-/** "sábado" */
-export function formatWeekday(date: Date): string {
-  return new Intl.DateTimeFormat('pt-BR', { weekday: 'long' }).format(date);
+/** "sábado" / "土曜日" */
+export function formatWeekday(date: Date, locale = 'pt-BR'): string {
+  return new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date);
 }
 
-/** "19.12.2026" */
-export function formatDottedDate(date: Date): string {
+/** "19.12.2026" (pt) / "2026.12.19" (ja: ano primeiro, como no Japão) */
+export function formatDottedDate(date: Date, locale = 'pt-BR'): string {
   const day = String(date.getDate()).padStart(2, '0');
   const month = String(date.getMonth() + 1).padStart(2, '0');
-  return `${day}.${month}.${date.getFullYear()}`;
+  return locale.startsWith('ja') ? `${date.getFullYear()}.${month}.${day}` : `${day}.${month}.${date.getFullYear()}`;
 }
 
 /** "XIX · XII · MMXXVI" */
@@ -50,11 +50,11 @@ function toRoman(value: number): string {
   return result;
 }
 
-/** "19 dez · 21:40" — data de envio na galeria */
-export function formatUploadDate(iso: string): string {
+/** "19 dez · 21:40" / "12月19日 · 21:40" — data de envio na galeria */
+export function formatUploadDate(iso: string, locale = 'pt-BR'): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  const day = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' }).format(date).replace('.', '');
-  const time = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' }).format(date);
+  const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(date).replace('.', '');
+  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date);
   return `${day} · ${time}`;
 }

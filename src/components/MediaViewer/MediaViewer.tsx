@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '../../i18n';
 import { EASE_EDITORIAL, gsap, prefersReducedMotion, useGSAP } from '../../animations/gsap';
 import { deleteOwnUpload, useIsOwnUpload } from '../../hooks/useOwnUploads';
 import { getErrorMessage, getFallbackImageUrl } from '../../services/googleAppsScript';
@@ -30,6 +31,8 @@ export function MediaViewer({
   onClose,
   onDeleted,
 }: MediaViewerProps) {
+  const { t, locale } = useI18n();
+  const v = t.gallery.viewer;
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -185,7 +188,7 @@ export function MediaViewer({
       className={styles.viewer}
       role="dialog"
       aria-modal="true"
-      aria-label={`${isVideo ? 'Vídeo' : 'Foto'} enviado por ${media.authorName}`}
+      aria-label={v.dialog(isVideo, media.authorName)}
     >
       <div className={styles.topBar} data-viewer-chrome>
         <p className={styles.counter} aria-live="polite">
@@ -197,7 +200,7 @@ export function MediaViewer({
           </span>
         </p>
         <button ref={closeButtonRef} type="button" className={styles.close} onClick={requestClose}>
-          Fechar
+          {t.common.close}
           <span className={styles.closeIcon} aria-hidden="true" />
         </button>
       </div>
@@ -211,7 +214,7 @@ export function MediaViewer({
             >
               <iframe
                 src={media.url}
-                title={`Vídeo enviado por ${media.authorName}`}
+                title={v.videoTitle(media.authorName)}
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
               />
@@ -220,7 +223,7 @@ export function MediaViewer({
             <img
               className={styles.image}
               src={imageSource}
-              alt={`Foto enviada por ${media.authorName}`}
+              alt={v.photoAlt(media.authorName)}
               referrerPolicy="no-referrer"
               data-loaded={!isLoading}
               onLoad={() => setLoadedId(media.id)}
@@ -230,7 +233,7 @@ export function MediaViewer({
               }}
             />
           )}
-          {isLoading && <span className={styles.spinner} aria-label="Carregando foto" />}
+          {isLoading && <span className={styles.spinner} aria-label={v.loading} />}
         </div>
 
         <button
@@ -238,7 +241,7 @@ export function MediaViewer({
           className={`${styles.navButton} ${styles.navPrevious}`}
           onClick={() => void goTo(-1)}
           disabled={!canGoPrevious}
-          aria-label="Anterior"
+          aria-label={v.previous}
           data-viewer-chrome
         >
           <span aria-hidden="true">←</span>
@@ -248,7 +251,7 @@ export function MediaViewer({
           className={`${styles.navButton} ${styles.navNext}`}
           onClick={() => void goTo(1)}
           disabled={!canGoNext || fetchingMore}
-          aria-label="Próxima"
+          aria-label={v.next}
           data-viewer-chrome
         >
           <span aria-hidden="true">{fetchingMore ? '…' : '→'}</span>
@@ -257,24 +260,24 @@ export function MediaViewer({
 
       <div className={styles.bottomBar} data-viewer-chrome>
         <p className={styles.meta}>
-          <span className={styles.metaBy}>por</span> <span className={styles.metaAuthor}>{media.authorName}</span>
-          <span className={styles.metaDate}>{formatUploadDate(media.createdAt)}</span>
+          <span className={styles.metaBy}>{v.by}</span> <span className={styles.metaAuthor}>{media.authorName}</span>
+          <span className={styles.metaDate}>{formatUploadDate(media.createdAt, locale)}</span>
         </p>
         <div className={styles.actions}>
           {isOwn && (
             <ConfirmButton
               key={media.id}
               tone="dark"
-              label="Remover"
-              confirmLabel="Remover da galeria?"
-              busyLabel="Removendo…"
+              label={t.common.remove}
+              confirmLabel={v.removeConfirm}
+              busyLabel={t.common.removing}
               busy={deletingId === media.id}
               onConfirm={() => void handleDelete()}
-              ariaLabel={`Remover ${isVideo ? 'este vídeo' : 'esta foto'} da galeria`}
+              ariaLabel={v.removeAria(isVideo)}
             />
           )}
           <a className={styles.download} href={media.downloadUrl} target="_blank" rel="noopener noreferrer">
-            Baixar
+            {v.download}
           </a>
         </div>
         {deleteError?.id === media.id && (
