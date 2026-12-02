@@ -37,7 +37,7 @@ const SCHEDULE_PT: ScheduleItem[] = [
     ],
   },
   {
-    when: '10h30',
+    when: '11h',
     title: 'Encerramento da cerimônia e recepção',
     moments: ['Cumprimentos.', 'Fotos com familiares.', 'Fotos com convidados.'],
   },
@@ -56,7 +56,7 @@ const SCHEDULE_JA: ScheduleItem[] = [
     moments: ['新郎入場', '新婦入場', '聖書に基づく話', '結婚の誓い', '指輪の交換'],
   },
   {
-    when: '10:30',
+    when: '11:00',
     title: '挙式の終わりと祝賀',
     moments: ['ごあいさつ', 'ご家族との写真撮影', 'ゲストの皆さまとの写真撮影'],
   },
