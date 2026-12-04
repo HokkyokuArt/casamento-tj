@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f3ee;
+  color: #2a1f19;
+  font-family: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 6rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  color: #a2502f;
+}
+
+/* Português à esquerda, japonês à direita */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid #e6ddd2;
+}
+
+.row.edited {
+  background: #fdf1d8;
+}
+
+.key {
+  grid-column: 1 / -1;
+  color: #a8998c;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.pt {
+  color: #6b5a4e;
+}
+
+.ja {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.ja p,
+.ja textarea {
+  flex: 1;
+}
+
+textarea {
+  min-height: 4.5rem;
+  padding: 0.5rem;
+  border: 1px solid #c9b8a6;
+  border-radius: 6px;
+  font: inherit;
+  field-sizing: content;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #c9b8a6;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.edit {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.edited .edit,
+.edit:hover {
+  border-color: #a2502f;
+}
+
+footer {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.save {
+  padding: 0.75rem 2.5rem;
+  border: none;
+  background: #a2502f;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Instruções no topo */
+.intro {
+  max-width: 46rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid #a2502f;
+  background: #fff;
+  border-radius: 0 8px 8px 0;
+}
+
+.intro h2 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.intro ol,
+.intro ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.intro li + li {
+  margin-top: 0.4rem;
+}
+
+kbd,
+code {
+  padding: 0 0.3rem;
+  border: 1px solid #e6ddd2;
+  border-radius: 4px;
+  background: #f7f3ee;
+  font-family: inherit;
+}
