@@ -263,6 +263,10 @@ export const TIMELINE: TimelineEntry[] = [
         file: "tokyo_tower.jpg",
         caption: "Um torre iluminando dois pombinhos apaixonados",
       },
+      {
+        file: "top_fotografias_tokyo_tower.jpeg",
+        caption: "Wallpaper do noivo!",
+      },
     ],
   },
 
