@@ -46,6 +46,19 @@ if (import.meta.env.DEV && TIMELINE_JA.length !== TIMELINE.length) {
   );
 }
 
+// Legendas em japonês: uma por foto, na mesma ordem (senão a legenda cai na foto errada)
+if (import.meta.env.DEV) {
+  TIMELINE.forEach((entry, index) => {
+    const photos = entry.photos?.filter((photo) => photo.caption).length ?? 0;
+    const captions = TIMELINE_JA[index]?.captions?.length ?? 0;
+    if (photos !== captions) {
+      console.warn(
+        `[linha do tempo] "${entry.title}": ${photos} foto(s) com legenda em timeline.ts e ${captions} legenda(s) em timeline.ja.ts.`,
+      );
+    }
+  });
+}
+
 /** Marcos no idioma escolhido. Em japonês, os textos vêm de timeline.ja.ts (mesma ordem) e as fotos, daqui. */
 function localizedEntries(lang: Lang): DisplayEntry[] {
   if (lang === 'pt') return BASE_ENTRIES;

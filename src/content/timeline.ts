@@ -120,6 +120,10 @@ export const TIMELINE: TimelineEntry[] = [
         file: "araruna.jpg",
         caption: "Muitas piadas erradas foram contadas nesse dia",
       },
+      {
+        file: "emprestei_500_reais.jpeg",
+        caption: "Não se pode ter um minuto de paz que alguém já tira foto...",
+      },
     ],
   },
 
@@ -250,7 +254,11 @@ export const TIMELINE: TimelineEntry[] = [
       "Uma tal de Tokyo Tower nublada (Tava caindo o mundo nesse dia. Tokyo parecia Gotham. O dia perfeito.)",
     text: "E um pedido de casamento minimalista. Uma vista linda ele tava tendo lá de cima da torre. A vista do sorriso dela… Os pés doíam com o dia chuvoso, mas o coração tava quentinho. E a resposta foi um “sim” que ecoou baixinho só pros dois. E o mundo parecia mais bonito.",
     photos: [
-      { file: "o_pedido.jpg", caption: "O pedido sob Gotham" },
+      { file: "o_pedido.jpeg", caption: "O pedido sob Gotham" },
+      {
+        file: "romantismo_btw.jpg",
+        caption: "Movimento clássico das escolas do romantismo",
+      },
       {
         file: "tokyo_tower.jpg",
         caption: "Um torre iluminando dois pombinhos apaixonados",
@@ -278,7 +286,10 @@ export const TIMELINE: TimelineEntry[] = [
     title: "Preparativos e tudo mais",
     text: "Deu trabalho fazer o convite e o site… mas nem se compara à dor de cabeça de pensar nos convidados e tudo mais. Mas deu certo! Ufa!",
     photos: [
-      { file: "cartorio.jpg", caption: "Algumas senhas pra marcar no cartório" },
+      {
+        file: "cartorio.jpg",
+        caption: "Algumas senhas pra marcar no cartório",
+      },
     ],
   },
 ];
