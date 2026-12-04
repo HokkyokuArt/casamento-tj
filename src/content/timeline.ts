@@ -208,7 +208,7 @@ export const TIMELINE: TimelineEntry[] = [
     when: "7 de maio de 2026",
     title:
       "O tão aguardado reencontro e o beijo mais desajeitado já visto pela humanidade",
-    text: "Ela volta para o Brasil. Ele a espera no aeroporto com uma rosa, uma caixa de bombom, um cartaz e uma boina. 5 meses namorando e o único abraço que tinham dado foi de despedida. Foi um beijo estranho. Mas com o melhor sabor que a gastronomia da vida poderia entregar.",
+    text: "Ela volta para o Brasil. Ele a espera no aeroporto com uma rosa, uma caixa de bombom, um cartaz e uma boina. 5 meses namorando e o único abraço que tinham dado foi de despedida. Foi um beijo estranho. (Na testa.) Mas com o melhor sabor que a gastronomia da vida poderia entregar.",
     photos: [
       {
         file: "o_encontro.jpg",

@@ -26,7 +26,7 @@ export const ja: Dictionary = {
     pix: 'お祝い',
     menu: 'メニュー',
     close: '閉じる',
-    homeAria: 'ティエミとジャン — ホーム',
+    homeAria: 'チエミとジャン — ホーム',
     skip: '本文へスキップ',
   },
 
@@ -47,7 +47,7 @@ export const ja: Dictionary = {
   hero: {
     topline: '結婚式',
     drawingAlt:
-      '新郎新婦姿のティエミとジャンの水彩イラスト。オレンジの花のブーケを持って微笑む彼女の額に、彼がキスをしている。',
+      '新郎新婦姿のチエミとジャンの水彩イラスト。オレンジの花のブーケを持って微笑む彼女の額に、彼がキスをしている。',
     credit: '新婦が描いたイラスト',
     scrollCue: 'ようこそ',
   },
